@@ -1,9 +1,10 @@
-# PLAN.md — Eightfold spec
+# PLAN.md — Pzzle spec
 
 Items marked **[guess]** are design guesses: keep them unless they make the mode unplayable; log any change in `PROGRESS.md` → Decisions.
 
 ## 1. Product
 
+- App name: **Pzzle**. Android package: `com.rai515515.pzzle`. Flutter project name: `pzzle`.
 - Android, Flutter, minSdk 23, portrait, offline, no backend. Only package: `shared_preferences`.
 - Style: dark minimal. Background `#0E0F12`, surface `#1A1C22`, text `#E8E8EA`, one accent per mode. Flat shapes, no images needed for M1–M3. Short tween animations (≤200 ms).
 - 8 modes × 30 levels at launch (more later). Levels unlock in order within a mode; all modes unlocked from start.
