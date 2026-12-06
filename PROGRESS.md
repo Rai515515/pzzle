@@ -2,46 +2,48 @@
 
 ## M1 checklist
 
-### Shared shell (main)
-- [ ] Inspect repository state and available Flutter/Android toolchain.
-- [ ] Create the Flutter Android project structure and shared core interfaces, level loading, and local progress storage.
-- [ ] Build home, mode select, level select, game, win, help, undo/reset, and settings flows.
-- [ ] Add core and shell tests; run `flutter analyze`, `flutter test`, and `flutter build apk --debug`.
+### Shared shell
+- [x] Inspect the repository, current state, and available toolchain.
+- [x] Create the Android Flutter project, shared mode interface, asset loader, and persistent progress/settings store.
+- [x] Build home, mode select, level select, game, win, help, undo/reset, and settings flows.
+- [ ] Run shell tests, `flutter analyze`, `flutter test`, and `flutter build apk --debug`.
 
 ### Tide (`mode/tide`)
-- [ ] Implement a pure Dart Tide engine, adapter, and board.
-- [ ] Create seeded level generator/solver and 30 solver-verified levels.
-- [ ] Add engine and level tests; run all required checks and merge only when green.
+- [x] Implement the pure Dart engine, adapter, and board.
+- [x] Generate 30 levels; `dart tool/tide_gen.dart --verify` passes with exact solver par.
+- [ ] Run Tide tests and all Flutter checks; merge to `main` only when green.
 
 ### Lag (`mode/lag`)
-- [ ] Implement a pure Dart Lag engine, adapter, and board.
-- [ ] Create seeded level generator/solver and 30 solver-verified levels.
-- [ ] Add engine and level tests; run all required checks and merge only when green.
+- [x] Implement the pure Dart engine, adapter, and board.
+- [x] Generate 30 levels; `dart tool/lag_gen.dart --verify` passes with exact solver par.
+- [ ] Run Lag tests and all Flutter checks; merge to `main` only when green.
 
 ### Reverse Domino (`mode/reverse_domino`)
-- [ ] Implement a pure Dart Reverse Domino engine, adapter, and board.
-- [ ] Create seeded level generator/solver and 30 solver-verified levels.
-- [ ] Add engine and level tests; run all required checks and merge only when green.
+- [x] Implement the pure Dart engine, adapter, and board.
+- [x] Generate 30 levels; `dart tool/reverse_domino_gen.dart --verify` passes with exact solver par.
+- [ ] Run Reverse Domino tests and all Flutter checks; merge to `main` only when green.
 
 ### Final
-- [ ] Run `flutter analyze`, `flutter test`, `flutter build apk --debug`, and all three generator `--verify` commands on `main`.
-- [ ] Update Done / Left / Issues / Decisions, commit all work, and report the APK path.
+- [ ] Pass `flutter analyze`, `flutter test`, `flutter build apk --debug`, and all three generator `--verify` commands on `main`.
+- [ ] Merge mode branches to `main` and produce the debug APK.
 
 ## Done
-- Read `AGENTS.md`, `PLAN.md`, and `README.md`.
-- Confirmed the checkout contains no Flutter project files yet.
+- Added the shared dark Android shell, minSdk 23, offline local progress, settings toggles, and eight mode tiles. Modes beyond M1 are shown as coming soon.
+- Added Tide, Lag, and Reverse Domino engines, boards, adapters, tests, deterministic generators, and 30 levels per mode.
+- All three generator `--verify` commands pass. `dart analyze` passes for all pure Dart engines and generator/solver tools. A direct engine smoke check passed for movement, delayed input, and domino falling.
+- Committed the shell and each mode separately. Branches are `mode/tide`, `mode/lag`, and `mode/reverse_domino`; the mode branches are sequential and cumulative.
 
 ## Left
-- All M1 implementation and verification.
+- Complete Flutter analysis and test runs, build the debug APK, then merge each mode branch to `main` after the required gates pass.
+- Push to a remote only when network access is available and authorized. This task explicitly requires offline work, so no remote operation was attempted.
 
 ## Issues
-- The local pub cache is incomplete. `flutter pub get --offline` cannot resolve Flutter SDK dependencies (`vector_math`) and, with tests enabled, is also missing `leak_tracker_flutter_testing`/`test_api` metadata. Flutter analyze/test cannot resolve a package graph without it.
-- `flutter build apk --no-pub --debug` cannot download the missing Android profile engine artifact (`243fd893.../android-arm-profile/linux-x64.zip`) because this checkout must remain offline. No debug APK was produced.
-- The task's offline instruction precludes remotes and pushes. Changes remain on an isolated work branch and have not been merged to `main` because the required gates are not green.
+- The local Pub cache is incomplete. `flutter pub get --offline` could not resolve the Flutter SDK's `vector_math` dependency; with `flutter_test` enabled it also reported missing `leak_tracker_flutter_testing`/`test_api` cache data. There is no package graph for full Flutter analysis or tests.
+- `flutter build apk --no-pub --debug` could not find the cached Android profile engine artifact and tried to fetch `android-arm-profile/linux-x64.zip` from `storage.googleapis.com`. Network access is disabled, so no APK was produced.
+- The local Git checkout has no author identity configured. Commits use a per-command `Codex <codex@local>` identity; global Git settings were left untouched.
 
 ## Decisions
-- Keep the work on isolated branch `work/m1-offline` with four ordered commits (shell, Tide, Lag, Reverse Domino), the clear commit series allowed by `AGENTS.md`; leave it unmerged while required Flutter checks are unavailable.
-- The plan specifies eight mode tiles while M1 implements only three modes. Unimplemented modes will appear as unavailable placeholders until their milestone.
-- Store progress with Android's built-in `SharedPreferences` through a small method channel. `shared_preferences` is absent from the offline package cache, so adding the allowed plugin would prevent local dependency resolution.
-- Reverse Domino split pieces push their forward cell and the two perpendicular cells away from the split piece, each in that push direction. This resolves the plan's ambiguous side push direction.
-- The local Git checkout has no author identity configured. Use a per-command `Codex <codex@local>` author for the requested local commit series without changing the user's global Git settings.
+- Keep unimplemented M2/M3 modes visible as unavailable tiles until their milestone.
+- Store preferences with Android's built-in `SharedPreferences` over a small method channel. The allowed Dart `shared_preferences` plugin is absent from the offline cache.
+- Reverse Domino split pieces push their forward cell and both perpendicular neighbors away from the split piece, in those directions, to resolve the unspecified side-push direction.
+- Mode work stays on separate cumulative mode branches and is not merged to `main` while the required checks are blocked.
