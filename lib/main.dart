@@ -5,6 +5,7 @@ import 'core/mode_registry.dart';
 import 'core/progress_store.dart';
 import 'core/puzzle_mode.dart';
 import 'modes/tide/tide_mode.dart';
+import 'modes/lag/lag_mode.dart';
 import 'shell/game_screen.dart';
 import 'shell/home_screen.dart';
 import 'shell/level_select_screen.dart';
@@ -12,7 +13,7 @@ import 'shell/mode_select_screen.dart';
 import 'shell/settings_screen.dart';
 import 'shell/theme.dart';
 
-void main() => runApp(PzzleApp(modes: [TideMode()]));
+void main() => runApp(PzzleApp(modes: [TideMode(), LagMode()]));
 
 class PzzleApp extends StatefulWidget {
   const PzzleApp({super.key, this.modes = const [], this.store});
