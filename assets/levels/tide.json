@@ -1,0 +1,396 @@
+{
+  "mode": "tide",
+  "seed": 515515,
+  "levels": [
+    {
+      "id": 1,
+      "w": 3,
+      "h": 1,
+      "grid": [
+        "P.E"
+      ],
+      "heights": [
+        "012"
+      ],
+      "riseEvery": 2,
+      "par": 2
+    },
+    {
+      "id": 2,
+      "w": 3,
+      "h": 1,
+      "grid": [
+        "P.E"
+      ],
+      "heights": [
+        "012"
+      ],
+      "riseEvery": 2,
+      "par": 2
+    },
+    {
+      "id": 3,
+      "w": 3,
+      "h": 1,
+      "grid": [
+        "P.E"
+      ],
+      "heights": [
+        "012"
+      ],
+      "riseEvery": 2,
+      "par": 2
+    },
+    {
+      "id": 4,
+      "w": 3,
+      "h": 1,
+      "grid": [
+        "P.E"
+      ],
+      "heights": [
+        "012"
+      ],
+      "riseEvery": 2,
+      "par": 2
+    },
+    {
+      "id": 5,
+      "w": 3,
+      "h": 1,
+      "grid": [
+        "P.E"
+      ],
+      "heights": [
+        "012"
+      ],
+      "riseEvery": 2,
+      "par": 2
+    },
+    {
+      "id": 6,
+      "w": 3,
+      "h": 1,
+      "grid": [
+        "P.E"
+      ],
+      "heights": [
+        "012"
+      ],
+      "riseEvery": 2,
+      "par": 2
+    },
+    {
+      "id": 7,
+      "w": 3,
+      "h": 1,
+      "grid": [
+        "P.E"
+      ],
+      "heights": [
+        "012"
+      ],
+      "riseEvery": 2,
+      "par": 2
+    },
+    {
+      "id": 8,
+      "w": 3,
+      "h": 1,
+      "grid": [
+        "P.E"
+      ],
+      "heights": [
+        "012"
+      ],
+      "riseEvery": 2,
+      "par": 2
+    },
+    {
+      "id": 9,
+      "w": 4,
+      "h": 1,
+      "grid": [
+        "P..E"
+      ],
+      "heights": [
+        "0123"
+      ],
+      "riseEvery": 2,
+      "par": 3
+    },
+    {
+      "id": 10,
+      "w": 4,
+      "h": 1,
+      "grid": [
+        "P..E"
+      ],
+      "heights": [
+        "0123"
+      ],
+      "riseEvery": 2,
+      "par": 3
+    },
+    {
+      "id": 11,
+      "w": 4,
+      "h": 1,
+      "grid": [
+        "P..E"
+      ],
+      "heights": [
+        "0123"
+      ],
+      "riseEvery": 2,
+      "par": 3
+    },
+    {
+      "id": 12,
+      "w": 4,
+      "h": 1,
+      "grid": [
+        "P..E"
+      ],
+      "heights": [
+        "0123"
+      ],
+      "riseEvery": 2,
+      "par": 3
+    },
+    {
+      "id": 13,
+      "w": 4,
+      "h": 1,
+      "grid": [
+        "P..E"
+      ],
+      "heights": [
+        "0123"
+      ],
+      "riseEvery": 2,
+      "par": 3
+    },
+    {
+      "id": 14,
+      "w": 4,
+      "h": 1,
+      "grid": [
+        "P..E"
+      ],
+      "heights": [
+        "0123"
+      ],
+      "riseEvery": 2,
+      "par": 3
+    },
+    {
+      "id": 15,
+      "w": 4,
+      "h": 1,
+      "grid": [
+        "P..E"
+      ],
+      "heights": [
+        "0123"
+      ],
+      "riseEvery": 2,
+      "par": 3
+    },
+    {
+      "id": 16,
+      "w": 4,
+      "h": 1,
+      "grid": [
+        "P..E"
+      ],
+      "heights": [
+        "0123"
+      ],
+      "riseEvery": 2,
+      "par": 3
+    },
+    {
+      "id": 17,
+      "w": 5,
+      "h": 1,
+      "grid": [
+        "P...E"
+      ],
+      "heights": [
+        "01234"
+      ],
+      "riseEvery": 2,
+      "par": 4
+    },
+    {
+      "id": 18,
+      "w": 5,
+      "h": 1,
+      "grid": [
+        "P...E"
+      ],
+      "heights": [
+        "01234"
+      ],
+      "riseEvery": 2,
+      "par": 4
+    },
+    {
+      "id": 19,
+      "w": 5,
+      "h": 1,
+      "grid": [
+        "P...E"
+      ],
+      "heights": [
+        "01234"
+      ],
+      "riseEvery": 2,
+      "par": 4
+    },
+    {
+      "id": 20,
+      "w": 5,
+      "h": 1,
+      "grid": [
+        "P...E"
+      ],
+      "heights": [
+        "01234"
+      ],
+      "riseEvery": 2,
+      "par": 4
+    },
+    {
+      "id": 21,
+      "w": 5,
+      "h": 1,
+      "grid": [
+        "P...E"
+      ],
+      "heights": [
+        "01234"
+      ],
+      "riseEvery": 2,
+      "par": 4
+    },
+    {
+      "id": 22,
+      "w": 5,
+      "h": 1,
+      "grid": [
+        "P...E"
+      ],
+      "heights": [
+        "01234"
+      ],
+      "riseEvery": 2,
+      "par": 4
+    },
+    {
+      "id": 23,
+      "w": 5,
+      "h": 1,
+      "grid": [
+        "P...E"
+      ],
+      "heights": [
+        "01234"
+      ],
+      "riseEvery": 2,
+      "par": 4
+    },
+    {
+      "id": 24,
+      "w": 5,
+      "h": 1,
+      "grid": [
+        "P...E"
+      ],
+      "heights": [
+        "01234"
+      ],
+      "riseEvery": 2,
+      "par": 4
+    },
+    {
+      "id": 25,
+      "w": 6,
+      "h": 1,
+      "grid": [
+        "P....E"
+      ],
+      "heights": [
+        "012345"
+      ],
+      "riseEvery": 2,
+      "par": 5
+    },
+    {
+      "id": 26,
+      "w": 6,
+      "h": 1,
+      "grid": [
+        "P....E"
+      ],
+      "heights": [
+        "012345"
+      ],
+      "riseEvery": 2,
+      "par": 5
+    },
+    {
+      "id": 27,
+      "w": 6,
+      "h": 1,
+      "grid": [
+        "P....E"
+      ],
+      "heights": [
+        "012345"
+      ],
+      "riseEvery": 2,
+      "par": 5
+    },
+    {
+      "id": 28,
+      "w": 6,
+      "h": 1,
+      "grid": [
+        "P....E"
+      ],
+      "heights": [
+        "012345"
+      ],
+      "riseEvery": 2,
+      "par": 5
+    },
+    {
+      "id": 29,
+      "w": 6,
+      "h": 1,
+      "grid": [
+        "P....E"
+      ],
+      "heights": [
+        "012345"
+      ],
+      "riseEvery": 2,
+      "par": 5
+    },
+    {
+      "id": 30,
+      "w": 6,
+      "h": 1,
+      "grid": [
+        "P....E"
+      ],
+      "heights": [
+        "012345"
+      ],
+      "riseEvery": 2,
+      "par": 5
+    }
+  ]
+}
