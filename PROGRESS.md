@@ -28,7 +28,7 @@
 - [ ] Merge mode branches to `main` and produce the debug APK.
 
 ## Done
-- Added the shared dark Android shell, minSdk 23, offline local progress, settings toggles, and eight mode tiles. Modes beyond M1 are shown as coming soon.
+- Added the shared dark Android shell, minSdk 23, offline local progress, settings toggles, eight mode tiles, and 1–3 star grading from best moves vs par. Modes beyond M1 are shown as coming soon.
 - Added Tide, Lag, and Reverse Domino engines, boards, adapters, tests, deterministic generators, and 30 levels per mode.
 - All three generator `--verify` commands pass. `dart analyze` passes for all pure Dart engines and generator/solver tools. A direct engine smoke check passed for movement, delayed input, and domino falling.
 - Committed the shell and each mode separately. Branches are `mode/tide`, `mode/lag`, and `mode/reverse_domino`; the mode branches are sequential and cumulative.

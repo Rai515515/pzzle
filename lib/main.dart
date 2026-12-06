@@ -76,7 +76,7 @@ class _PzzleAppState extends State<PzzleApp> {
         builder: (context) => LevelSelectScreen(
           title: entry.title,
           accent: entry.accent,
-          levels: levels.length,
+          pars: levels.map(entry.mode!.par).toList(),
           solved: solved,
           onSelect: (level) => _openGame(context, entry.mode!, level, levels),
         ),

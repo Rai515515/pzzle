@@ -5,13 +5,13 @@ class LevelSelectScreen extends StatelessWidget {
     super.key,
     required this.title,
     required this.accent,
-    required this.levels,
+    required this.pars,
     required this.solved,
     required this.onSelect,
   });
   final String title;
   final Color accent;
-  final int levels;
+  final List<int> pars;
   final Map<int, int> solved;
   final ValueChanged<int> onSelect;
 
@@ -20,7 +20,7 @@ class LevelSelectScreen extends StatelessWidget {
     appBar: AppBar(title: Text(title)),
     body: GridView.builder(
       padding: const EdgeInsets.all(20),
-      itemCount: levels,
+      itemCount: pars.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 5,
         crossAxisSpacing: 10,
@@ -48,17 +48,25 @@ class LevelSelectScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 4),
-                Icon(
-                  isSolved
-                      ? Icons.star
-                      : unlocked
-                      ? Icons.circle_outlined
-                      : Icons.lock,
-                  size: 13,
-                  color: isSolved
-                      ? const Color(0xfff0d365)
-                      : const Color(0xff777982),
-                ),
+                if (isSolved)
+                  Text(
+                    '★' *
+                        (solved[level]! <= pars[index]
+                            ? 3
+                            : solved[level]! * 2 <= pars[index] * 3
+                            ? 2
+                            : 1),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: Color(0xfff0d365),
+                    ),
+                  )
+                else
+                  Icon(
+                    unlocked ? Icons.circle_outlined : Icons.lock,
+                    size: 13,
+                    color: const Color(0xff777982),
+                  ),
               ],
             ),
           ),
