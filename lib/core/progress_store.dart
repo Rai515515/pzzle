@@ -1,6 +1,8 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ProgressStore {
   static const _channel = MethodChannel('com.rai515515.pzzle/preferences');
@@ -51,6 +53,7 @@ class ProgressStore {
   }
 
   Future<String?> _read(String key) async {
+    if (kIsWeb) return (await SharedPreferences.getInstance()).getString(key);
     try {
       return await _channel.invokeMethod<String>('getString', {'key': key});
     } on MissingPluginException {
@@ -59,6 +62,10 @@ class ProgressStore {
   }
 
   Future<void> _write(String key, String value) async {
+    if (kIsWeb) {
+      await (await SharedPreferences.getInstance()).setString(key, value);
+      return;
+    }
     try {
       await _channel.invokeMethod<void>('setString', {
         'key': key,
@@ -70,6 +77,10 @@ class ProgressStore {
   }
 
   Future<void> _remove(String key) async {
+    if (kIsWeb) {
+      await (await SharedPreferences.getInstance()).remove(key);
+      return;
+    }
     try {
       await _channel.invokeMethod<void>('remove', {'key': key});
     } on MissingPluginException {

@@ -140,6 +140,15 @@ class _PzzleAppState extends State<PzzleApp> {
     title: 'Pzzle',
     debugShowCheckedModeBanner: false,
     theme: buildTheme(),
+    builder: (context, child) => ColoredBox(
+      color: const Color(0xFF0B0B10),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: child,
+        ),
+      ),
+    ),
     home: Builder(
       builder: (context) => HomeScreen(
         onPlay: () => _play(context),
