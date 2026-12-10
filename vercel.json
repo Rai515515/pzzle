@@ -1,5 +1,6 @@
 {
-  "installCommand": "if [ ! -d flutter ]; then git clone --depth 1 --branch 3.50.2 https://github.com/flutter/flutter.git flutter; fi && ./flutter/bin/flutter config --no-analytics --enable-web && ./flutter/bin/flutter pub get",
-  "buildCommand": "./flutter/bin/flutter build web --release",
-  "outputDirectory": "build/web"
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "dist"
 }
