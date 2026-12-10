@@ -76,7 +76,7 @@ class ReverseDominoEngine {
       grid[cell ~/ width][cell % width] != '#';
 
   DominoState? input(DominoState state, String action) {
-    if (state.won) return null;
+    if (state.won || state.didPush) return null;
     if (action.startsWith('place:')) {
       final cell = int.tryParse(action.substring(6));
       if (cell == null || !isFloor(cell) || state.fallen.containsKey(cell))

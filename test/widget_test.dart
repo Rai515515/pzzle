@@ -7,5 +7,6 @@ void main() {
     expect(find.text('PZZLE'), findsOneWidget);
     expect(find.text('Play'), findsOneWidget);
     expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('Tutorials'), findsOneWidget);
   });
 }

@@ -11,6 +11,8 @@ class GameScreen extends StatefulWidget {
     required this.onSolved,
     required this.onNext,
     required this.onExit,
+    this.guideTitle,
+    this.guideText,
   });
   final PuzzleMode mode;
   final int level;
@@ -18,6 +20,8 @@ class GameScreen extends StatefulWidget {
   final ValueChanged<int> onSolved;
   final VoidCallback onNext;
   final VoidCallback onExit;
+  final String? guideTitle;
+  final String? guideText;
 
   @override
   State<GameScreen> createState() => _GameScreenState();
@@ -28,6 +32,8 @@ class _GameScreenState extends State<GameScreen> {
   final List<dynamic> _undo = [];
   int _moves = 0;
   bool _dialogShown = false;
+  double _horizontalDrag = 0;
+  double _verticalDrag = 0;
 
   @override
   void initState() {
@@ -84,20 +90,19 @@ class _GameScreenState extends State<GameScreen> {
     _dialogShown = true;
     await showDialog<void>(
       context: context,
+      barrierDismissible: false,
       builder: (context) => AlertDialog(
         title: const Text('Try again'),
         content: const Text('That move ended the run.'),
         actions: [
           TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              _reset();
-            },
+            onPressed: () => Navigator.pop(context),
             child: const Text('Reset'),
           ),
         ],
       ),
     );
+    if (mounted && _dialogShown) _reset();
   }
 
   void _reset() => setState(() {
@@ -148,6 +153,29 @@ class _GameScreenState extends State<GameScreen> {
           padding: const EdgeInsets.all(18),
           child: Column(
             children: [
+              if (widget.guideText != null) ...[
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    widget.guideTitle ?? 'TUTORIAL',
+                    style: TextStyle(
+                      color: widget.mode.accent,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.3,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    widget.guideText!,
+                    style: const TextStyle(color: Color(0xffbfc0c6)),
+                  ),
+                ),
+                const SizedBox(height: 14),
+              ],
               Row(
                 children: [
                   Text(
@@ -175,16 +203,26 @@ class _GameScreenState extends State<GameScreen> {
                   child: AspectRatio(
                     aspectRatio: width / height,
                     child: GestureDetector(
-                      onHorizontalDragEnd: (details) => _input(
-                        details.primaryVelocity! < 0
-                            ? 'swipe_left'
-                            : 'swipe_right',
-                      ),
-                      onVerticalDragEnd: (details) => _input(
-                        details.primaryVelocity! < 0
-                            ? 'swipe_up'
-                            : 'swipe_down',
-                      ),
+                      onHorizontalDragStart: (_) => _horizontalDrag = 0,
+                      onHorizontalDragUpdate: (details) =>
+                          _horizontalDrag += details.delta.dx,
+                      onHorizontalDragEnd: (_) {
+                        final delta = _horizontalDrag;
+                        _horizontalDrag = 0;
+                        if (delta != 0) {
+                          _input(delta < 0 ? 'swipe_left' : 'swipe_right');
+                        }
+                      },
+                      onVerticalDragStart: (_) => _verticalDrag = 0,
+                      onVerticalDragUpdate: (details) =>
+                          _verticalDrag += details.delta.dy,
+                      onVerticalDragEnd: (_) {
+                        final delta = _verticalDrag;
+                        _verticalDrag = 0;
+                        if (delta != 0) {
+                          _input(delta < 0 ? 'swipe_up' : 'swipe_down');
+                        }
+                      },
                       child: widget.mode.buildBoard(context, _state, _input),
                     ),
                   ),
@@ -218,6 +256,28 @@ class _GameScreenState extends State<GameScreen> {
                     onPressed: () => _input('wait'),
                     icon: const Icon(Icons.pause),
                     label: const Text('Wait'),
+                  ),
+                ),
+              ],
+              if (widget.mode.id == 'echo_steps') ...[
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () => _input('end_run'),
+                    icon: const Icon(Icons.skip_next),
+                    label: const Text('End run'),
+                  ),
+                ),
+              ],
+              if (widget.mode.id == 'migration') ...[
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: () => _input('land'),
+                    icon: const Icon(Icons.flag),
+                    label: const Text('Land'),
                   ),
                 ),
               ],

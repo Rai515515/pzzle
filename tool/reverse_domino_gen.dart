@@ -6,24 +6,41 @@ import 'reverse_domino_solver.dart';
 List<Map<String, dynamic>> generateReverseDominoLevels() =>
     List.generate(30, (index) {
       final id = index + 1;
-      final x = 1 + id % 3;
-      final y = 1 + (id ~/ 3) % 3;
-      final candidates = <String>[];
-      if (y > 1) candidates.add('up');
-      if (x > 1) candidates.add('left');
-      if (x < 3) candidates.add('right');
-      if (y < 3) candidates.add('down');
-      final dir = candidates[id % candidates.length];
+      final branches =
+          [
+            for (var forward = 1; forward <= 4; forward++)
+              for (var up = 1; up <= 4; up++)
+                for (var down = 1; down <= 4; down++) [forward, up, down],
+          ]..sort((a, b) {
+            final bySize = (a[0] + a[1] + a[2]).compareTo(b[0] + b[1] + b[2]);
+            return bySize != 0 ? bySize : a.join(',').compareTo(b.join(','));
+          });
+      final [forward, up, down] = branches[index];
+      const center = 5;
+      final pattern = <Map<String, Object>>[
+        {'x': center, 'y': center, 'dir': 'right'},
+        for (var step = 1; step <= forward; step++)
+          {'x': center + step, 'y': center, 'dir': 'right'},
+        for (var step = 1; step <= up; step++)
+          {'x': center, 'y': center - step, 'dir': 'up'},
+        for (var step = 1; step <= down; step++)
+          {'x': center, 'y': center + step, 'dir': 'down'},
+      ];
+      final walls = List.generate(
+        11,
+        (y) => List.generate(
+          11,
+          (x) => x == 0 || y == 0 || x == 10 || y == 10 ? '#' : '.',
+        ).join(),
+      );
       final level = <String, dynamic>{
         'id': id,
-        'w': 5,
-        'h': 5,
-        'grid': ['#####', '#...#', '#...#', '#...#', '#####'],
-        'plain': 1,
-        'split': 0,
-        'pattern': [
-          {'x': x, 'y': y, 'dir': dir},
-        ],
+        'w': 11,
+        'h': 11,
+        'grid': walls,
+        'plain': forward + up + down,
+        'split': 1,
+        'pattern': pattern,
         'par': 2,
       };
       final par = solveReverseDomino(level);

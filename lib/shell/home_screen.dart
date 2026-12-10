@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, required this.onPlay, required this.onSettings});
+  const HomeScreen({
+    super.key,
+    required this.onPlay,
+    required this.onTutorial,
+    required this.onSettings,
+  });
   final VoidCallback onPlay;
+  final VoidCallback onTutorial;
   final VoidCallback onSettings;
 
   @override
@@ -34,6 +40,16 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              height: 52,
+              child: OutlinedButton.icon(
+                onPressed: onTutorial,
+                icon: const Icon(Icons.school_outlined),
+                label: const Text('Tutorials'),
+              ),
+            ),
+            const SizedBox(height: 10),
             SizedBox(
               width: double.infinity,
               height: 54,

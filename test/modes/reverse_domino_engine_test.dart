@@ -38,4 +38,26 @@ void main() {
     state = engine.input(state, 'swipe_right')!;
     expect(state.fallen.keys.toSet(), {12, 7, 17});
   });
+
+  test(
+    'a wrong one-time push is terminal and can only be retried after reset',
+    () {
+      final engine = ReverseDominoEngine({
+        'id': 3,
+        'w': 5,
+        'h': 5,
+        'grid': ['#####', '#...#', '#...#', '#...#', '#####'],
+        'plain': 1,
+        'split': 0,
+        'pattern': [
+          {'x': 2, 'y': 2, 'dir': 'right'},
+        ],
+      });
+      var state = engine.input(engine.initial(), 'place:12')!;
+      state = engine.input(state, 'swipe_left')!;
+      expect(state.won, isFalse);
+      expect(state.didPush, isTrue);
+      expect(engine.input(state, 'place:13'), isNull);
+    },
+  );
 }

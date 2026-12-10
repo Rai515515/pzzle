@@ -40,7 +40,11 @@ class ReverseDominoMode extends PuzzleMode {
   @override
   bool isWon(dynamic state) => (state as DominoState).won;
   @override
-  bool isLost(dynamic state) => false;
+  bool isLost(dynamic state) {
+    final domino = state as DominoState;
+    return domino.didPush && !domino.won;
+  }
+
   @override
   int par(Map<String, dynamic> level) => level['par'] as int;
   @override

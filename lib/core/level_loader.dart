@@ -11,6 +11,16 @@ class LevelLoader {
     final data = jsonDecode(text) as Map<String, dynamic>;
     final levels = (data['levels'] as List<dynamic>)
         .cast<Map<String, dynamic>>();
+    if (mode == 'weight_of_words') {
+      final dictionary = (await rootBundle.loadString('assets/words.txt'))
+          .split('\n')
+          .map((word) => word.trim().toUpperCase())
+          .where((word) => word.isNotEmpty)
+          .toList(growable: false);
+      for (final level in levels) {
+        level['dictionary'] = dictionary;
+      }
+    }
     _cache[mode] = levels;
     return levels;
   }
