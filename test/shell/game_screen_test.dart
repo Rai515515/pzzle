@@ -29,14 +29,14 @@ void main() {
         ),
       ),
     );
-    await tester.drag(find.byType(TideBoard), const Offset(-300, 0));
+    await tester.drag(find.byType(TideBoard), const Offset(300, 0));
     await tester.pump();
     expect(find.text('MOVES 1'), findsOneWidget);
     await tester.tap(find.text('Undo'));
     await tester.pump();
     expect(find.text('MOVES 0'), findsOneWidget);
 
-    await tester.drag(find.byType(TideBoard), const Offset(-300, 0));
+    await tester.drag(find.byType(TideBoard), const Offset(300, 0));
     await tester.pump();
     await tester.tap(find.text('Reset'));
     await tester.pump();

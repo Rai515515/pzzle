@@ -42,12 +42,12 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('3').last);
       await tester.pumpAndSettle();
-      await tester.tap(find.byType(InkWell).at(6));
+      await tester.tap(find.byType(InkWell).at(7));
       await tester.pumpAndSettle();
 
       expect(state.remaining, [1, 2]);
       expect(find.text('1').first, findsOneWidget);
-      await tester.tap(find.byType(InkWell).at(17));
+      await tester.tap(find.byType(InkWell).at(18));
       await tester.pumpAndSettle();
 
       expect(lastInput, 'drop:17:0');
