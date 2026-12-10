@@ -77,4 +77,21 @@ void main() {
     expect(state.path, hasLength(2));
     expect(engine.birdPositions(state), [0, 3]);
   });
+
+  test('initial path history is immutable', () {
+    final engine = MigrationEngine({
+      'id': 5,
+      'w': 3,
+      'h': 2,
+      'grid': ['N..', '...'],
+      'followers': 1,
+      'delay': 1,
+      'targets': [
+        [0, 0],
+        [1, 0],
+      ],
+    });
+    final path = engine.initial().path;
+    expect(() => path.add(1), throwsUnsupportedError);
+  });
 }

@@ -36,4 +36,28 @@ void main() {
     final first = low.move(low.initial(), 'right')!;
     expect(first.lost, isTrue);
   });
+
+  test('initial crate state is immutable', () {
+    final engine = TideEngine({
+      ...level,
+      'grid': ['PC.E'],
+    });
+    final crates = engine.initial().crates;
+    expect(() => crates.add(2), throwsUnsupportedError);
+  });
+
+  test('reaching the exit on a rising-water turn wins before drowning', () {
+    final engine = TideEngine({
+      'id': 2,
+      'w': 2,
+      'h': 1,
+      'grid': ['PE'],
+      'heights': ['00'],
+      'riseEvery': 1,
+    });
+    final result = engine.move(engine.initial(), 'right')!;
+    expect(result.water, 1);
+    expect(result.won, isTrue);
+    expect(result.lost, isFalse);
+  });
 }

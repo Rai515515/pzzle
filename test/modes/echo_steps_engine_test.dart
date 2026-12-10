@@ -1,5 +1,9 @@
+import 'dart:collection';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pzzle/modes/echo_steps/echo_steps_engine.dart';
+
+import '../../tool/echo_steps_solver.dart';
 
 void main() {
   final level = <String, dynamic>{
@@ -48,4 +52,37 @@ void main() {
     state = engine.input(state, 'end_run')!;
     expect(engine.ghostPositions(state, 2), [9]);
   });
+
+  test('blocked directions consume a tick and the solver matches full BFS', () {
+    final engine = EchoStepsEngine(level);
+    final blocked = engine.input(engine.initial(), 'up')!;
+    expect(blocked.player, engine.start);
+    expect(blocked.tick, 1);
+    expect(blocked.currentPath, ['up']);
+    expect(solveEchoSteps(level), _exhaustivePar(level));
+  });
 }
+
+int? _exhaustivePar(Map<String, dynamic> raw) {
+  final engine = EchoStepsEngine(raw);
+  final initial = engine.initial();
+  final queue = Queue<(EchoState, int)>()..add((initial, 0));
+  final seen = <String>{_stateKey(initial)};
+  while (queue.isNotEmpty) {
+    final (state, depth) = queue.removeFirst();
+    if (state.won) return depth;
+    if (state.lost) continue;
+    for (final action in const ['up', 'down', 'left', 'right', 'end_run']) {
+      final next = engine.input(state, action);
+      if (next != null && seen.add(_stateKey(next))) {
+        queue.add((next, depth + 1));
+      }
+    }
+  }
+  return null;
+}
+
+String _stateKey(EchoState state) =>
+    '${state.player}|${state.tick}|${state.run}|${state.currentPath.join(',')}|'
+    '${state.ghostPaths.map((path) => path.join(',')).join(';')}|'
+    '${state.won}|${state.lost}';

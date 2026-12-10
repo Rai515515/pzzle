@@ -64,7 +64,7 @@ class MigrationEngine {
 
   MigrationState initial() => MigrationState(
     levelId: levelId,
-    path: [_start],
+    path: List.unmodifiable([_start]),
     moveCount: 0,
     historyStart: 0,
     landed: false,

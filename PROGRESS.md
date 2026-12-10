@@ -108,3 +108,28 @@
 - Debug APK and release AAB builds are blocked by unavailable Flutter Android engine artifact and offline DNS. ADB cannot bind port 5037 and no emulator exists; no device test occurred.
 - Level audit found systematic repetition and missing Tide crate content. No content was regenerated because changing the Tide crate rule would require resolving contradictory original wording; reports list weak IDs and next steps.
 - Sound/haptics settings are stored but have no corresponding feedback. Release signing currently uses debug signing.
+
+## M3.6 correctness audit checklist (2026-12-10)
+
+Branch: `debug/m3-6-correctness`, created from the clean M3.5 commit `4d016d6`.
+
+- [x] Audit all eight engines, adapters, input boards, solvers, generators, tests, and 240 JSON records against `PLAN.md`.
+- [x] Establish solver guarantees and independently enumerate optimal solution sequences with explicit completeness status.
+- [x] Compare solution transitions against actual engines and add a bounded independent Echo Steps BFS comparison.
+- [x] Produce machine-readable per-level results including validity, solution status/count, par, mechanic use, exact duplicates, and defects.
+- [x] Reproduce confirmed defects, add regression tests, fix root causes, and preserve intended alternatives/rules.
+- [x] Run all feasible generator verifiers, pure Dart formatting/analyzer checks, Flutter checks, and builds; record environment blocks.
+- [x] Produce `PZZLE_M3_6_CORRECTNESS_REPORT.md`, `PZZLE_SOLUTION_ANALYSIS.md`, `PZZLE_240_LEVEL_AUDIT.json`, `PZZLE_BUG_REGISTRY.md`, and `PZZLE_REGRESSION_TEST_REPORT.md`.
+
+### M3.6 findings, fixes and limitations
+- All 8 direct Dart generator verifiers passed 30/30. Direct execution used `/home/rahul/dev/flutter/bin/cache/dart-sdk/bin/dart`; `dart run` invoked Flutter cache setup/pub and failed because the Flutter cache was concurrently initialized and network access is unavailable.
+- Independent enumeration established optimal action-sequence counts for all levels except Echo Steps 30, whose count enumeration reached a 5,000,000-state limit. Echo's bundled A* solver found par 12; its count remains explicitly inconclusive. Other solvers passed their asset verifiers.
+- Fixed Tide simultaneous exit/water loss (win takes precedence, consistent with shell win-first handling), immutable initial crate sets, and documented the unresolved unreachable crate-bonus design contradiction; no Tide level uses crates.
+- Fixed Crease generated `maxFolds` to `par + 2` and regenerated its deterministic asset; all 30 levels verify.
+- Fixed Inkblot's visible selected drop index drifting out of bounds after inventory shrink; added widget regression test (not runnable without Flutter package config).
+- Made Migration initial path immutable; added tests. Echo solver now keeps one blocked-direction no-op representative and uses A* with admissible Manhattan lower bound; added a small independent full-action BFS parity test.
+- Flutter analyze/test/build results remain environment-blocked; exact failures are in the M3.6 reports. No APK or device test is claimed.
+
+### M3.6 decisions
+- Tide win takes precedence when reaching E and water rises on that same turn. This follows the app's existing win-before-loss branch and avoids a state being simultaneously won/lost; the original prose does not explicitly resolve this simultaneous event.
+- Do not invent a crate standing/pushing rule: with ordinary Sokoban push semantics, player and crate cannot occupy the same cell. This design contradiction remains a content/rules gap.

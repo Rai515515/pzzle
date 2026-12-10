@@ -77,8 +77,9 @@ class _InkblotBoardState extends State<InkblotBoard> {
                                     inked ||
                                     widget.state.remaining.isEmpty
                                 ? null
-                                : () =>
-                                      widget.onInput('drop:$cell:$_dropIndex'),
+                                : () => widget.onInput(
+                                    'drop:$cell:${selected ?? 0}',
+                                  ),
                             borderRadius: BorderRadius.circular(5),
                             child: Center(
                               child: Text(

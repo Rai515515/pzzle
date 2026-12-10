@@ -63,7 +63,7 @@ class TideEngine {
 
   TideState initial() => TideState(
     player: start,
-    crates: cratesAtStart,
+    crates: Set.unmodifiable(cratesAtStart),
     water: 0,
     moves: 0,
     won: false,
@@ -101,13 +101,14 @@ class TideEngine {
       return null;
     final moves = state.moves + 1;
     final water = moves % riseEvery == 0 ? state.water + 1 : state.water;
-    final lost = _heightAt(target, crates) < water;
+    final won = target == exit;
+    final lost = !won && _heightAt(target, crates) < water;
     return TideState(
       player: target,
       crates: Set.unmodifiable(crates),
       water: water,
       moves: moves,
-      won: target == exit,
+      won: won,
       lost: lost,
       levelId: levelId,
     );

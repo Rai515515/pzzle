@@ -14,6 +14,11 @@ void main() {
     expect(levels, hasLength(30));
     for (final item in levels.cast<Map<String, dynamic>>()) {
       expect(solveCrease(item), item['par'], reason: 'level ${item['id']}');
+      expect(
+        item['maxFolds'],
+        item['par'] + 2,
+        reason: 'level ${item['id']} fold limit',
+      );
       final state = CreaseEngine(item).initial();
       expect(state.lost, isFalse);
     }

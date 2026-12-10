@@ -64,6 +64,7 @@ List<Map<String, dynamic>> generateCreaseLevels() {
       continue;
     }
     candidate['par'] = par;
+    candidate['maxFolds'] = par + 2;
     levels.add(candidate);
     buckets[bucket] = (buckets[bucket] ?? 0) + 1;
   }
