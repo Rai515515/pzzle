@@ -23,6 +23,26 @@ Branch: `rebuild/20-distinct-games`, created from `main` at `a5cbefb3278280e4b08
 - `flutter build web --release --no-pub` passed. `flutter analyze --no-pub` exited 1 for 34 infos/warnings (primarily upstream Material deprecation plus collection inference warnings). `flutter test --no-pub` did not execute tests because the sandbox denied loopback socket binding. No Android device runtime test is possible through ADB under the current port policy; Android build remains to be retested on this branch.
 - Existing full old campaign remains recoverable from `archive/pre-reconstruction-main-a5cbefb`; active campaign retirement will happen only when the replacement registry is ready, so there is no gap or silent count inflation during staged work.
 
+## M1 shared reconstruction foundation
+
+- [x] Add a game-module contract with an explicit independent verifier and state-gated tutorial interface.
+- [x] Add immutable campaign-level parsing with recursively frozen configurations and required objective/strategy/witness/hints/mechanic metadata.
+- [x] Add immutable generic session model with action history, undo, reset, terminal guards, and independent witness verification hook.
+- [x] Add campaign loader enforcing exactly five sequential level IDs and safe schema failures.
+- [x] Add 100-level campaign audit runner enforcing 20 unique modules, five levels each, independent validation/witness replay, and duplicate-configuration checks.
+- [x] Add distinct collection/campaign/session UI components with accessible labels, objective/par/difficulty, hint, undo, reset and failure explanation.
+- [x] Add versioned campaign progress keys isolated from legacy 30-level progress and tutorial completion/disable/reset storage API.
+- [ ] Integrate the new shell as the app’s entry experience after the first playable type exists; avoid an empty or fake collection screen.
+- [x] Add campaign schema/session tests and run analyzer/build gates where possible.
+- [ ] Add first type only after its five formal level specifications and intended solutions are recorded.
+
+### M1 verification note
+
+- `CampaignLevel` parsing and nested immutability passed a direct Dart smoke check.
+- `flutter analyze --no-pub` finds no errors or warnings after new foundation work; 36 informational findings remain, mostly Flutter SDK Material library deprecation notices from legacy and new Flutter UI imports. Command still exits nonzero because the SDK treats infos as findings.
+- Flutter tests remain unexecuted: the test runner cannot bind its loopback server socket in the sandbox. Authored tests are not counted as passing.
+- Web build of the current main entrypoint passed before integration of the new shell; APK still fails for missing engine profile artifact and offline DNS. The new shell is type-checked by analyzer but not yet integrated into a launchable entrypoint.
+
 ## M1 checklist
 
 ### Shared shell

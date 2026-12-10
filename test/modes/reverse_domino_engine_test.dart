@@ -28,7 +28,7 @@ void main() {
       'grid': ['#####', '#...#', '#...#', '#...#', '#####'],
       'plain': 0,
       'split': 3,
-      'pattern': [],
+      'pattern': <Map<String, dynamic>>[],
     });
     var state = engine.initial();
     for (final cell in [12, 7, 17]) {

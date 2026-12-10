@@ -8,7 +8,7 @@ void main() {
       'w': 4,
       'h': 1,
       'grid': ['P..E'],
-      'guards': [],
+      'guards': <Map<String, dynamic>>[],
     });
     var state = engine.initial();
     state = engine.input(state, 'right')!;
@@ -25,7 +25,7 @@ void main() {
       'w': 3,
       'h': 1,
       'grid': ['P#E'],
-      'guards': [],
+      'guards': <Map<String, dynamic>>[],
     });
     var state = wall.initial();
     for (var i = 0; i < 3; i++) {
@@ -37,7 +37,7 @@ void main() {
       'w': 3,
       'h': 1,
       'grid': ['P^E'],
-      'guards': [],
+      'guards': <Map<String, dynamic>>[],
     });
     state = spike.initial();
     state = spike.input(state, 'right')!;
