@@ -1,5 +1,28 @@
 # Progress
 
+## Complete reconstruction — M0 technical inventory (2026-12-10)
+
+Branch: `rebuild/20-distinct-games`, created from `main` at `a5cbefb3278280e4b0859381b3ef0bdf34e01e20`. The immutable reference branch `archive/pre-reconstruction-main-a5cbefb` points to the same commit. Main was not modified.
+
+- [x] Inspect Git state/history, Flutter/Dart/Android stack, source architecture, all existing modes/tests/level assets, prior M3.6 reports, and available toolchain.
+- [x] Write `RECONSTRUCTION_TECHNICAL_INVENTORY.md` before gameplay implementation.
+- [x] Write deterministic distinct-system proposal in `GAME_MECHANICS_REFERENCE.md` and product structure in `GAME_DESIGN_DOCUMENT.md`.
+- [x] Add the 20×5 target registry to `LEVEL_CATALOGUE.md`; distinguish planned content from implemented content.
+- [x] Record actual current checks: Web release build passes; analyzer has 34 infos/warnings; Flutter tests cannot bind local test server socket; ADB daemon cannot bind port 5037.
+- [ ] Author complete formal specs and solver witnesses before implementing each game’s levels.
+- [ ] Implement the shared reconstruction shell and campaign registry.
+- [ ] Implement game types in groups of five with five authored levels each.
+- [ ] Complete interactive tutorials, original visual identities, asset/license registry, audio/haptics controls.
+- [ ] Verify exactly 100 active levels, all game-specific solver checks, widget/integration tests, build gates and visual QA.
+
+### M0 findings
+
+- Current app has 8 old modes × 30 generated levels, dynamic `PuzzleMode`, generic shell and 30-word list. This collection is legacy and is not part of the target 100.
+- Starting worktree was clean. Main points to `a5cbefb`; previous M3.6 commit is in its history and also remains reachable at `debug/m3-6-correctness`.
+- Flutter 3.50.2 / Dart 3.14.2 and Android SDK 36.1.0 / Java 17 are installed. `shared_preferences ^2.5.6` is locked. Local `.dart_tool` exists.
+- `flutter build web --release --no-pub` passed. `flutter analyze --no-pub` exited 1 for 34 infos/warnings (primarily upstream Material deprecation plus collection inference warnings). `flutter test --no-pub` did not execute tests because the sandbox denied loopback socket binding. No Android device runtime test is possible through ADB under the current port policy; Android build remains to be retested on this branch.
+- Existing full old campaign remains recoverable from `archive/pre-reconstruction-main-a5cbefb`; active campaign retirement will happen only when the replacement registry is ready, so there is no gap or silent count inflation during staged work.
+
 ## M1 checklist
 
 ### Shared shell
