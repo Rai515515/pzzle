@@ -38,6 +38,15 @@ class CampaignAuditor {
           if (!module.verifier.verifyWitness(level)) {
             errors.add('${module.id}/${level.id}: solution witness failed.');
           }
+          for (var i = 0; i < level.alternateSolutions.length; i++) {
+            final alternative = level.alternateSolutions[i];
+            if (alternative is! List<dynamic> ||
+                !module.verifier.verifyWitness(level, actions: alternative)) {
+              errors.add(
+                '${module.id}/${level.id}: alternative witness ${i + 1} failed.',
+              );
+            }
+          }
           final fingerprint = jsonEncode(_sorted(level.configuration));
           final key = '${module.id}:$fingerprint';
           final previous = fingerprints[key];

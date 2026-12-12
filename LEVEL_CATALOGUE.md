@@ -1,10 +1,10 @@
 # PZZLE Level Catalogue — Reconstruction
 
-This catalogue is the target registry. At this M0 checkpoint, none of these entries are implemented as active campaign content. Each game must eventually have exactly the five listed level IDs. Legacy 30-level files remain historical on `archive/pre-reconstruction-main-a5cbefb` and are not counted here.
+This catalogue is the target registry. At this checkpoint Switchyard has five implemented campaign records; the other entries are planned and are not represented as playable. Each game must eventually have exactly the five listed level IDs. Legacy 30-level files remain historical on `archive/pre-reconstruction-main-a5cbefb` and are not counted here.
 
 | # | Game type | 01 Introduction | 02 Application | 03 Intermediate | 04 Advanced | 05 Master |
 |---:|---|---|---|---|---|---|
-| 01 | Switchyard | First Departure | Two Destinations | Junction Problem | Timed Crossing | Central Station |
+| 01 | Switchyard — implemented, witness-checked | First Departure | Two Destinations | Junction Problem | Timed Crossing | Central Station |
 | 02 | Circuit Weaver | First Connection | The Split | Limited Wires | Polarity | The Grid |
 | 03 | Shadow Lab | First Shadow | Double Shadow | The Blocker | Distorted Light | Perfect Silhouette |
 | 04 | Gravity Zero | Falling | Sideways | The Obstacle | Unstable | Zero Escape |

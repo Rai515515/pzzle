@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'campaign_level.dart';
+import 'campaign_verifier.dart';
 
 abstract class GameModule<S> {
   String get id;
@@ -13,7 +14,7 @@ abstract class GameModule<S> {
   InteractiveTutorial<S> get tutorial;
 
   S initial(CampaignLevel level);
-  S? applyInput(S state, Object input);
+  S? applyInput(CampaignLevel level, S state, Object input);
   bool isWon(S state);
   bool isLost(S state);
   int actionCount(S state);
@@ -23,11 +24,7 @@ abstract class GameModule<S> {
     ValueChanged<Object> onInput,
   );
   String explainFailure(S state);
-}
-
-abstract interface class IndependentCampaignVerifier {
-  bool validate(CampaignLevel level);
-  bool verifyWitness(CampaignLevel level);
+  String explainInvalid(S state, Object input);
 }
 
 class TutorialBeat {
@@ -43,5 +40,6 @@ class TutorialBeat {
 
 abstract interface class InteractiveTutorial<S> {
   List<TutorialBeat> get beats;
-  int confirmedBeat(S state);
+  Object? get demonstrationAction;
+  bool isSatisfied(S state, int beatIndex);
 }

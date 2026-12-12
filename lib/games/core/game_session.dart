@@ -21,13 +21,12 @@ class GameSession<S> {
   int get actionCount => module.actionCount(state);
   bool get canUndo => _history.isNotEmpty;
   bool get isTerminal => module.isWon(state) || module.isLost(state);
-  int get confirmedTutorialBeat => module.tutorial.confirmedBeat(state);
   bool verifyLevel() =>
       module.verifier.validate(level) && module.verifier.verifyWitness(level);
 
   bool apply(Object input) {
     if (isTerminal) return false;
-    final next = module.applyInput(state, input);
+    final next = module.applyInput(level, state, input);
     if (next == null) return false;
     _history.add(state);
     state = next;

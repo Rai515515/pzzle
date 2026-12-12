@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pzzle/games/core/campaign_level.dart';
+import 'package:pzzle/games/core/campaign_verifier.dart';
 import 'package:pzzle/games/core/game_module.dart';
 import 'package:pzzle/games/core/game_session.dart';
 
@@ -60,7 +61,7 @@ class _CounterGame extends GameModule<int> {
   @override
   int initial(CampaignLevel level) => 0;
   @override
-  int? applyInput(int state, Object input) =>
+  int? applyInput(CampaignLevel level, int state, Object input) =>
       input == 'step' ? state + 1 : null;
   @override
   bool isWon(int state) => state == 2;
@@ -76,18 +77,22 @@ class _CounterGame extends GameModule<int> {
   ) => const SizedBox();
   @override
   String explainFailure(int state) => 'Too far';
+  @override
+  String explainInvalid(int state, Object input) => 'Invalid';
 }
 
 class _FakeVerifier implements IndependentCampaignVerifier {
   @override
   bool validate(CampaignLevel level) => true;
   @override
-  bool verifyWitness(CampaignLevel level) => true;
+  bool verifyWitness(CampaignLevel level, {List<dynamic>? actions}) => true;
 }
 
 class _FakeTutorial implements InteractiveTutorial<int> {
   @override
   List<TutorialBeat> get beats => const [];
   @override
-  int confirmedBeat(int state) => 0;
+  Object? get demonstrationAction => null;
+  @override
+  bool isSatisfied(int state, int beatIndex) => false;
 }

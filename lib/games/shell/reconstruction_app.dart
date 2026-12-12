@@ -38,6 +38,19 @@ class _ReconstructionAppState extends State<ReconstructionApp> {
   Future<void> _open(GameModule<dynamic> module) async {
     try {
       final levels = await _loader.load(module.id);
+      for (final level in levels) {
+        if (!module.verifier.validate(level) ||
+            !module.verifier.verifyWitness(level) ||
+            level.alternateSolutions.any(
+              (actions) =>
+                  actions is! List<dynamic> ||
+                  !module.verifier.verifyWitness(level, actions: actions),
+            )) {
+          throw FormatException(
+            'Campaign ${module.id}/${level.id} failed independent verification.',
+          );
+        }
+      }
       final scores = await _progress.solved(module.id);
       if (!mounted) return;
       await Navigator.of(context).push<void>(
@@ -47,6 +60,10 @@ class _ReconstructionAppState extends State<ReconstructionApp> {
             levels: levels,
             solved: scores.keys.toSet(),
             onSelect: (level) => _play(module, level),
+            onRefresh: () async =>
+                (await _progress.solved(module.id)).keys.toSet(),
+            onReplayTutorial: () =>
+                _play(module, levels.first, replayTutorial: true),
           ),
         ),
       );
@@ -59,13 +76,24 @@ class _ReconstructionAppState extends State<ReconstructionApp> {
     }
   }
 
-  Future<void> _play(GameModule<dynamic> module, CampaignLevel level) async {
+  Future<void> _play(
+    GameModule<dynamic> module,
+    CampaignLevel level, {
+    bool replayTutorial = false,
+  }) async {
+    final showTutorial =
+        level.id == 1 &&
+        await _progress.shouldShowTutorial(module.id, replay: replayTutorial);
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
         builder: (context) => GamePlayScreen<dynamic>(
           module: module,
           level: level,
+          showTutorial: showTutorial,
           onSolved: (moves) => _progress.record(module.id, level.id, moves),
+          onTutorialComplete: () => _progress.markTutorialSeen(module.id),
+          onTutorialSkip: () => _progress.markTutorialSeen(module.id),
+          onDisableTutorials: () => _progress.setTutorialsDisabled(true),
         ),
       ),
     );

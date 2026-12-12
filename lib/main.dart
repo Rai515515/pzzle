@@ -4,14 +4,6 @@ import 'core/level_loader.dart';
 import 'core/mode_registry.dart';
 import 'core/progress_store.dart';
 import 'core/puzzle_mode.dart';
-import 'modes/tide/tide_mode.dart';
-import 'modes/echo_steps/echo_steps_mode.dart';
-import 'modes/crease/crease_mode.dart';
-import 'modes/inkblot/inkblot_mode.dart';
-import 'modes/migration/migration_mode.dart';
-import 'modes/weight_of_words/weight_of_words_mode.dart';
-import 'modes/lag/lag_mode.dart';
-import 'modes/reverse_domino/reverse_domino_mode.dart';
 import 'shell/game_screen.dart';
 import 'shell/home_screen.dart';
 import 'shell/level_select_screen.dart';
@@ -19,21 +11,10 @@ import 'shell/mode_select_screen.dart';
 import 'shell/settings_screen.dart';
 import 'shell/theme.dart';
 import 'shell/tutorial_screen.dart';
+import 'games/shell/reconstruction_app.dart';
+import 'games/switchyard/switchyard_game.dart';
 
-void main() => runApp(
-  PzzleApp(
-    modes: [
-      TideMode(),
-      EchoStepsMode(),
-      CreaseMode(),
-      InkblotMode(),
-      WeightOfWordsMode(),
-      MigrationMode(),
-      LagMode(),
-      ReverseDominoMode(),
-    ],
-  ),
-);
+void main() => runApp(ReconstructionApp(modules: [SwitchyardGame()]));
 
 class PzzleApp extends StatefulWidget {
   const PzzleApp({super.key, this.modes = const [], this.store});
