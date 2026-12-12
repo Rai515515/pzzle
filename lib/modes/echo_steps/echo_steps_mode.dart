@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/puzzle_mode.dart';
 import 'echo_steps_board.dart';
