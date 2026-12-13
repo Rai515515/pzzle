@@ -26,8 +26,10 @@ class GridGeom {
   }
   final int cols;
   final int rows;
-  late final double cell;
-  late final Offset origin;
+
+  /// Boards with clue margins reposition the grid after construction.
+  late double cell;
+  late Offset origin;
 
   Rect get bounds => origin & Size(cell * cols, cell * rows);
   Rect rect(int i) =>

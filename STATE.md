@@ -20,8 +20,8 @@ added with `tool/fl.sh pub add audioplayers`. Legacy moved to lib|test|tool/arch
 | game | c | t | l | v | a | f |
 |---|---|---|---|---|---|---|
 | sudoku | y | y | y | y | y | - |
-| flow watersort sokoban | y | y | y | y | y | - |
-| nonogram mines parking arrows queens tango kakuro bridges lightup lightsout pipes codebreaker untangle pegs blockfit laser | - | - | - | - | - | - |
+| flow watersort sokoban nonogram lightsout queens | y | y | y | y | y | - |
+| mines parking arrows tango kakuro bridges lightup pipes codebreaker untangle pegs blockfit laser | - | - | - | - | - | - |
 
 ## Decisions
 - Lead writes games directly while ramgate blocks agents (writing costs no RAM).

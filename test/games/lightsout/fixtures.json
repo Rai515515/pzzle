@@ -1,0 +1,10 @@
+{
+ "levels": [
+  {"id": 1, "moves": [0, 4, 8], "evidence": "unique"},
+  {"id": 2, "moves": [1, 2, 5, 13, 15, 16], "evidence": "unique"},
+  {"id": 3, "moves": [4, 8, 10, 11, 12, 16, 19], "evidence": "unique"},
+  {"id": 4, "moves": [1, 2, 3, 7, 9, 12, 15], "evidence": "unique"},
+  {"id": 5, "moves": [3, 4, 5, 8, 9, 11, 14], "evidence": "unique"}
+ ],
+ "tutorial": {"moves": [0, 4]}
+}
