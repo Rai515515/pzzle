@@ -1,0 +1,83 @@
+{
+ "game": "mines",
+ "tutorial": {
+  "data": {"w": 4, "h": 4, "mines": [5, 13], "open": [15]},
+  "demo": 1,
+  "texts": [
+   "Numbers count touching mines.",
+   "Your turn: open the safe square.",
+   "Keep clearing safe squares."
+  ],
+  "steps": [
+   {"move": [1, 0], "text": "Numbers count touching mines.", "demo": true},
+   {"move": [9, 0], "text": "Your turn: open the safe square.", "demo": false},
+   {"move": [0, 0], "text": "Keep clearing safe squares.", "demo": false},
+   {"move": [4, 0], "text": "Keep clearing safe squares.", "demo": false},
+   {"move": [8, 0], "text": "Keep clearing safe squares.", "demo": false},
+   {"move": [12, 0], "text": "Keep clearing safe squares.", "demo": false}
+  ]
+ },
+ "levels": [
+  {
+   "id": 1,
+   "title": "First field",
+   "concept": "A number counts the mines touching it",
+   "par": 0,
+   "data": {"w": 5, "h": 5, "mines": [7, 15, 16, 19], "open": [5]},
+   "solution": [[12, 0], [8, 0], [13, 0], [18, 0], [2, 0], [3, 0], [4, 0], [17, 0], [22, 0], [23, 0], [24, 0], [20, 0], [21, 0]],
+   "evidence": "unique"
+  },
+  {
+   "id": 2,
+   "title": "Pairs",
+   "concept": "Compare neighbouring numbers to split them apart",
+   "par": 0,
+   "data": {"w": 6, "h": 6, "mines": [1, 5, 6, 8, 27, 28, 34], "open": [19]},
+   "solution": [[7, 0], [9, 0], [15, 0], [21, 0], [33, 0], [2, 0], [3, 0], [4, 0], [10, 0], [16, 0], [0, 0], [29, 0], [35, 0]],
+   "evidence": "unique"
+  },
+  {
+   "id": 3,
+   "title": "Ponds",
+   "concept": "New: ponds are not squares and hold no mines",
+   "par": 0,
+   "data": {
+    "w": 7,
+    "h": 7,
+    "mines": [14, 19, 27, 35, 36, 38, 39, 41, 43],
+    "open": [1],
+    "holes": [16, 17, 23, 24, 32]
+   },
+   "solution": [[20, 0], [21, 0], [22, 0], [25, 0], [26, 0], [28, 0], [29, 0], [30, 0], [31, 0], [33, 0], [34, 0], [37, 0], [42, 0], [46, 0], [47, 0], [48, 0], [40, 0], [44, 0], [45, 0]],
+   "evidence": "unique"
+  },
+  {
+   "id": 4,
+   "title": "Crowded meadow",
+   "concept": "Dense mines: threes and fours everywhere",
+   "par": 0,
+   "data": {
+    "w": 8,
+    "h": 8,
+    "mines": [7, 15, 17, 21, 24, 31, 32, 33, 43, 45, 48, 52, 54, 57, 59, 62, 63],
+    "open": [19]
+   },
+   "solution": [[16, 0], [22, 0], [23, 0], [25, 0], [29, 0], [37, 0], [42, 0], [30, 0], [38, 0], [41, 0], [44, 0], [46, 0], [49, 0], [50, 0], [51, 0], [39, 0], [47, 0], [56, 0], [40, 0], [53, 0], [58, 0], [60, 0], [55, 0], [61, 0]],
+   "evidence": "unique"
+  },
+  {
+   "id": 5,
+   "title": "Count them all",
+   "concept": "The last squares need the total mine count",
+   "par": 0,
+   "data": {
+    "w": 9,
+    "h": 9,
+    "mines": [0, 4, 5, 6, 9, 10, 12, 23, 38, 47, 50, 53, 63, 69, 70, 71, 75, 78],
+    "open": [25]
+   },
+   "solution": [[32, 0], [51, 0], [22, 0], [31, 0], [40, 0], [59, 0], [60, 0], [61, 0], [21, 0], [30, 0], [39, 0], [11, 0], [20, 0], [29, 0], [1, 0], [2, 0], [3, 0], [13, 0], [19, 0], [28, 0], [37, 0], [18, 0], [27, 0], [48, 0], [49, 0], [52, 0], [56, 0], [58, 0], [65, 0], [67, 0], [57, 0], [62, 0], [64, 0], [66, 0], [14, 0], [41, 0], [68, 0], [72, 0], [73, 0], [74, 0], [76, 0], [77, 0], [79, 0], [80, 0]],
+   "evidence": "unique"
+  }
+ ]
+}
