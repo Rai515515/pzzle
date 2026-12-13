@@ -1,4 +1,5 @@
 import '../core/game_ui.dart';
+import 'arrows/ui.dart';
 import 'flow/ui.dart';
 import 'lightsout/ui.dart';
 import 'mines/ui.dart';
@@ -19,6 +20,7 @@ final List<GameUi<dynamic, dynamic>> allGames = [
   const WaterSortUi(),
   const ParkingUi(),
   const SokobanUi(),
+  const ArrowsUi(),
   const QueensUi(),
   const TangoUi(),
   const LightsOutUi(),
