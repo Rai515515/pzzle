@@ -3,12 +3,15 @@
  "tutorial": {
   "data": {
    "holes": [[0, 0], [2, 0], [4, 0], [1, 2], [3, 2], [5, 2], [0, 4], [2, 4], [4, 4]],
-   "at": [2, 3, 8, 7],
-   "edges": [[1, 2], [0, 1], [2, 3], [0, 3]]
+   "at": [2, 7, 1, 6],
+   "edges": [[0, 1], [1, 2], [2, 3], [3, 0]]
   },
   "demo": 1,
-  "texts": ["Move a dot so no strings cross."],
-  "steps": [{"move": [0, 6], "text": "Move a dot so no strings cross.", "demo": true}]
+  "texts": ["Watch: move a dot to an empty hole.", "Your turn: uncross the last strings."],
+  "steps": [
+   {"move": [0, 3], "text": "Watch: move a dot to an empty hole.", "demo": true},
+   {"move": [3, 0], "text": "Your turn: uncross the last strings.", "demo": false}
+  ]
  },
  "levels": [
   {

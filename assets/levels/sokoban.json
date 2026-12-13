@@ -1,10 +1,13 @@
 {
  "game": "sokoban",
  "tutorial": {
-  "data": {"map": ["######", "#    #", "# @$.#", "#    #", "######"]},
+  "data": {"map": ["######", "#    #", "#@$ .#", "#    #", "######"]},
   "demo": 1,
-  "texts": ["Walk into a crate to push it onto the mark."],
-  "steps": [{"move": 1, "text": "Walk into a crate to push it onto the mark.", "demo": true}]
+  "texts": ["Watch: walk into a crate to push it.", "Your turn: push it onto the mark."],
+  "steps": [
+   {"move": 1, "text": "Watch: walk into a crate to push it.", "demo": true},
+   {"move": 1, "text": "Your turn: push it onto the mark.", "demo": false}
+  ]
  },
  "levels": [
   {
