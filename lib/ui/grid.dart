@@ -122,3 +122,54 @@ void drawHighlight(
     inkStroke(max(3, r.shortestSide * .08), color),
   );
 }
+
+/// Rebuilds with t running 0 to 1 after each new [state], so a board can
+/// slide its pieces from where they were in `from` to where they are now.
+class Ease<S> extends StatefulWidget {
+  const Ease({
+    super.key,
+    required this.state,
+    required this.still,
+    required this.builder,
+  });
+  final S state;
+  final bool still;
+  final Widget Function(S? from, double t) builder;
+
+  @override
+  State<Ease<S>> createState() => _EaseState<S>();
+}
+
+class _EaseState<S> extends State<Ease<S>> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 180),
+    value: 1,
+  );
+  S? _from;
+
+  @override
+  void didUpdateWidget(Ease<S> old) {
+    super.didUpdateWidget(old);
+    if (identical(old.state, widget.state)) return;
+    _from = old.state;
+    if (widget.still) {
+      _c.value = 1;
+    } else {
+      _c.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _c,
+    builder: (_, _) =>
+        widget.builder(_from, Curves.easeOutCubic.transform(_c.value)),
+  );
+}

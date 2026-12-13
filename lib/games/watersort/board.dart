@@ -104,7 +104,10 @@ class _WaterBoardState extends State<WaterBoard> {
     builder: (context, box) {
       final s = widget.args.state;
       final layout = TubeLayout(box.biggest, s.tubes.length);
-      return Touch(
+      return Ease<WaterState>(
+        state: s,
+        still: widget.args.reducedMotion,
+        builder: (from, t) => Touch(
         label: 'Tubes: ${s.tubes.join(', ')}',
         onTap: (p) => _tap(layout.at(p)),
         painter: Draw((canvas, size) {
@@ -112,7 +115,7 @@ class _WaterBoardState extends State<WaterBoard> {
           for (var i = 0; i < s.tubes.length; i++) {
             var r = layout.tube(i);
             if (i == _from) r = r.shift(const Offset(0, -18));
-            _paintTube(canvas, s, i, r);
+            _paintTube(canvas, s, i, r, from, t);
             if (hl != null && (i == hl.from || i == hl.to)) {
               drawHighlight(canvas, r.inflate(4));
               drawText(
@@ -125,11 +128,19 @@ class _WaterBoardState extends State<WaterBoard> {
             }
           }
         }),
+        ),
       );
     },
   );
 
-  void _paintTube(Canvas canvas, WaterState s, int i, Rect r) {
+  void _paintTube(
+    Canvas canvas,
+    WaterState s,
+    int i,
+    Rect r,
+    WaterState? from,
+    double t,
+  ) {
     // Shorter tubes keep the same segment height.
     final seg = (r.height - 14) / s.size;
     final body = Rect.fromLTRB(
@@ -158,13 +169,17 @@ class _WaterBoardState extends State<WaterBoard> {
     canvas.drawPath(glass, inkFill(const Color(0x33FFFFFF)));
     canvas.save();
     canvas.clipPath(glass);
-    for (var k = 0; k < s.tubes[i].length; k++) {
-      final colour = s.tubes[i].codeUnitAt(k) - 65;
+    final now = s.tubes[i];
+    final was = t < 1 ? from?.tubes[i] ?? now : now;
+    for (var k = 0; k < max(now.length, was.length); k++) {
+      final colour = (k < now.length ? now : was).codeUnitAt(k) - 65;
+      // Bands arriving grow from nothing; bands leaving shrink to nothing.
+      final full = k >= now.length ? 1 - t : (k >= was.length ? t : 1.0);
       final band = Rect.fromLTWH(
         body.left,
-        body.bottom - (k + 1) * seg,
+        body.bottom - (k + full) * seg,
         body.width,
-        seg + .5,
+        seg * full + .5,
       );
       canvas.drawRect(band, inkFill(liquidColours[colour]));
       drawInkLine(
@@ -174,7 +189,13 @@ class _WaterBoardState extends State<WaterBoard> {
         width: 1.4,
         seed: i * 7 + k,
       );
-      drawLiquidMark(canvas, colour, band.center, min(seg, body.width) * .17);
+      if (full > .6)
+        drawLiquidMark(
+          canvas,
+          colour,
+          band.center,
+          min(seg, body.width) * .17,
+        );
     }
     canvas.restore();
     canvas.drawPath(glass, inkStroke(2.6));

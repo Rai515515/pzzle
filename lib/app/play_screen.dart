@@ -40,6 +40,10 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
   int? _stars;
   bool _bonus = false;
   Timer? _timer;
+  Timer? _chime;
+  bool _moved = false;
+  Offset _touch = Offset.zero;
+  int _ring = 0;
 
   GameUi<S, M> get game => widget.game;
   bool get _tutorial => _level == 0;
@@ -57,11 +61,14 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
   @override
   void dispose() {
     _timer?.cancel();
+    _chime?.cancel();
     super.dispose();
   }
 
   void _start() {
     _timer?.cancel();
+    _chime?.cancel();
+    _ring = 0;
     _step = 0;
     _stars = null;
     _bonus = false;
@@ -106,10 +113,20 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
     _stars = 0;
     // Saved after this frame so listeners never rebuild during a build.
     scheduleMicrotask(() => scope.progress.finishTutorial(game.id));
-    scope.feedback.play(Sfx.win);
+    _celebrate(scope.feedback);
+  }
+
+  /// The solving chord, then a second one as the card lands.
+  void _celebrate(Feedbacker feedback) {
+    feedback.play(Sfx.win);
+    _chime = Timer(
+      const Duration(milliseconds: 900),
+      () => feedback.play(Sfx.complete),
+    );
   }
 
   bool _play(M move) {
+    _moved = true; // answered below, so no extra tick on release
     final scope = AppScope.of(context);
     final step = _current;
     final blocked =
@@ -123,6 +140,7 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
         return;
       }
       _note = null;
+      _ring++;
       if (_tutorial) {
         _advance();
       } else {
@@ -144,7 +162,16 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
       mistakes: _session.mistakes,
     );
     _bonus = scope.progress.record(game.id, _level, _stars!);
-    scope.feedback.play(Sfx.win);
+    _celebrate(scope.feedback);
+  }
+
+  /// A touch that selects rather than moves still answers with a tick.
+  void _released(Offset at) {
+    _touch = at;
+    final feedback = AppScope.of(context).feedback;
+    scheduleMicrotask(() {
+      if (!_moved) feedback.play(Sfx.tap);
+    });
   }
 
   void _hint() {
@@ -237,17 +264,29 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
                             clipBehavior: Clip.none,
                             children: [
                               Positioned.fill(
-                                child: game.buildBoard(
-                                  context,
-                                  BoardArgs<S, M>(
-                                    state: _session.state,
-                                    play: _play,
-                                    highlight: _highlight,
-                                    solved: _session.solved,
-                                    reducedMotion: still,
+                                child: Listener(
+                                  onPointerDown: (e) {
+                                    _moved = false;
+                                    _touch = e.localPosition;
+                                  },
+                                  onPointerUp: (e) =>
+                                      _released(e.localPosition),
+                                  child: game.buildBoard(
+                                    context,
+                                    BoardArgs<S, M>(
+                                      state: _session.state,
+                                      play: _play,
+                                      highlight: _highlight,
+                                      solved: _session.solved,
+                                      reducedMotion: still,
+                                    ),
                                   ),
                                 ),
                               ),
+                              if (_ring > 0 && !still)
+                                Positioned.fill(
+                                  child: TapRing(trigger: _ring, at: _touch),
+                                ),
                               if (hand)
                                 Positioned.fill(
                                   child: HandOverlay(

@@ -17,7 +17,7 @@ class SettingsScreen extends StatelessWidget {
         padding: const EdgeInsets.all(18),
         children: [
           _Toggle('Sound', progress.sound, progress.setSound),
-          _Toggle('Haptics', progress.haptics, progress.setHaptics),
+          _Toggle('Vibration', progress.haptics, progress.setHaptics),
           _Toggle(
             'Reduced motion',
             progress.reducedMotion,
@@ -92,7 +92,7 @@ class _Toggle extends StatelessWidget {
     onTap: () => onChanged(!value),
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () => onChanged(!value),
+      onTap: PressFeedback.wrap(context, () => onChanged(!value)),
       child: Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: InkCard(

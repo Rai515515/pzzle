@@ -80,6 +80,8 @@ class _LotBoardState extends State<LotBoard> {
   Offset _from = Offset.zero;
   double _pull = 0;
   int? _picked;
+  int? _released;
+  double _releasedPull = 0;
 
   int? _carAt(GridGeom g, LotState s, Offset p) {
     for (var k = 0; k < s.cars.length; k++) {
@@ -104,9 +106,13 @@ class _LotBoardState extends State<LotBoard> {
     builder: (context, box) {
       final s = widget.args.state;
       final g = lotGeom(box.biggest, s);
-      return Touch(
+      return Ease<LotState>(
+        state: s,
+        still: widget.args.reducedMotion,
+        builder: (from, t) => Touch(
         label: 'Car park. Drag a car along its length.',
         onTap: (p) {
+          _released = null;
           final car = _carAt(g, s, p);
           if (car != null) return setState(() => _picked = car);
           final picked = _picked;
@@ -119,6 +125,7 @@ class _LotBoardState extends State<LotBoard> {
           widget.args.play((car: picked, by: by));
         },
         onDragStart: (p) => setState(() {
+          _released = null;
           _car = _carAt(g, s, p);
           _from = p;
           _pull = 0;
@@ -137,17 +144,26 @@ class _LotBoardState extends State<LotBoard> {
           final k = _car;
           final by = (_pull / g.cell).round();
           setState(() {
+            _released = k;
+            _releasedPull = _pull;
             _car = null;
             _pull = 0;
           });
           if (k != null && by != 0) widget.args.play((car: k, by: by));
         },
-        painter: Draw((canvas, size) => _paint(canvas, g, s)),
+        painter: Draw((canvas, size) => _paint(canvas, g, s, from, t)),
+        ),
       );
     },
   );
 
-  void _paint(Canvas canvas, GridGeom g, LotState s) {
+  void _paint(
+    Canvas canvas,
+    GridGeom g,
+    LotState s,
+    LotState? from,
+    double t,
+  ) {
     final c = g.cell;
     final lot = g.bounds;
     drawInked(
@@ -201,6 +217,15 @@ class _LotBoardState extends State<LotBoard> {
     for (var k = 0; k < s.cars.length; k++) {
       final car = s.cars[k];
       var r = carRect(g, s, car);
+      if (from != null && t < 1 && from.cars.length == s.cars.length) {
+        var was = carRect(g, from, from.cars[k]);
+        // A dragged car carries on from under the finger.
+        if (k == _released)
+          was = was.shift(
+            car.across ? Offset(_releasedPull, 0) : Offset(0, _releasedPull),
+          );
+        r = Rect.lerp(was, r, t)!;
+      }
       if (k == _car)
         r = r.shift(car.across ? Offset(_pull, 0) : Offset(0, _pull));
       drawCar(

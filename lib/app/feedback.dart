@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../core/progress.dart';
 
-enum Sfx { tap, place, invalid, win }
+enum Sfx { tap, place, invalid, win, button, complete }
 
 /// Sound and haptics, both obeying the settings toggles. Sound failures are
 /// ignored: a missing audio device must never break a puzzle.
@@ -13,12 +13,15 @@ class Feedbacker {
   final Progress progress;
   final bool silent;
   final Map<Sfx, AudioPlayer> _players = {};
+  bool _configured = false;
 
   Future<void> play(Sfx sfx) async {
     if (progress.haptics) {
       switch (sfx) {
-        case Sfx.tap:
+        case Sfx.button:
+        case Sfx.complete:
           break;
+        case Sfx.tap:
         case Sfx.place:
           HapticFeedback.selectionClick();
         case Sfx.invalid:
@@ -29,6 +32,15 @@ class Feedbacker {
     }
     if (!progress.sound || silent) return;
     try {
+      if (!_configured) {
+        _configured = true;
+        // Never pause the player's own music for a puzzle click.
+        await AudioPlayer.global.setAudioContext(
+          AudioContextConfig(
+            focus: AudioContextConfigFocus.mixWithOthers,
+          ).build(),
+        );
+      }
       final player = _players[sfx] ??= AudioPlayer();
       await player.stop();
       await player.play(AssetSource('sfx/${sfx.name}.wav'));

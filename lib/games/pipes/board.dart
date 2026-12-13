@@ -42,19 +42,29 @@ class PipeBoard extends StatelessWidget {
     builder: (context, box) {
       final s = args.state;
       final g = GridGeom(box.biggest, s.w, s.h, margin: 14);
-      return Touch(
+      return Ease<PipeState>(
+        state: s,
+        still: args.reducedMotion,
+        builder: (from, t) => Touch(
         label:
             '${s.wet.length} of ${s.tiles.length} pipes filled. Tap to turn.',
         onTap: (p) {
           final cell = g.indexAt(p);
           if (cell != null) args.play(cell);
         },
-        painter: Draw((canvas, size) => _paint(canvas, g, s)),
+        painter: Draw((canvas, size) => _paint(canvas, g, s, from, t)),
+        ),
       );
     },
   );
 
-  void _paint(Canvas canvas, GridGeom g, PipeState s) {
+  void _paint(
+    Canvas canvas,
+    GridGeom g,
+    PipeState s,
+    PipeState? from,
+    double t,
+  ) {
     final c = g.cell;
     final wet = s.wet;
     drawInked(
@@ -72,7 +82,16 @@ class PipeBoard extends StatelessWidget {
         width: 1,
         line: const Color(0x883F5A8A),
       );
+      canvas.save();
+      if (from != null && t < 1 && from.tiles[i] != s.tiles[i]) {
+        // A quarter turn back for a move, forward again for an undo.
+        final undone = PipeState.turn(s.tiles[i]) == from.tiles[i];
+        canvas.translate(r.center.dx, r.center.dy);
+        canvas.rotate((undone ? 1 : -1) * (1 - t) * 1.5707963);
+        canvas.translate(-r.center.dx, -r.center.dy);
+      }
       drawPipe(canvas, r.center, c, s.tiles[i], wet.contains(i));
+      canvas.restore();
       final m = s.tiles[i];
       final leaf = m == 1 || m == 2 || m == 4 || m == 8;
       if (i == s.source) {

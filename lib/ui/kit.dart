@@ -7,6 +7,30 @@ export 'ink.dart';
 export 'paper.dart';
 export 'theme.dart';
 
+/// Lets the app add a click to every button below it.
+class PressFeedback extends InheritedWidget {
+  const PressFeedback({
+    super.key,
+    required this.onPress,
+    required super.child,
+  });
+  final VoidCallback onPress;
+
+  static VoidCallback? wrap(BuildContext context, VoidCallback? onTap) {
+    final press = context
+        .getInheritedWidgetOfExactType<PressFeedback>()
+        ?.onPress;
+    if (onTap == null || press == null) return onTap;
+    return () {
+      press();
+      onTap();
+    };
+  }
+
+  @override
+  bool updateShouldNotify(PressFeedback old) => false;
+}
+
 class InkBoxPainter extends CustomPainter {
   const InkBoxPainter({
     this.fill = Pz.paper,
@@ -98,7 +122,7 @@ class _InkButtonState extends State<InkButton> {
       excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: widget.onTap,
+        onTap: PressFeedback.wrap(context, widget.onTap),
         onTapDown: enabled ? (_) => setState(() => _down = true) : null,
         onTapUp: enabled ? (_) => setState(() => _down = false) : null,
         onTapCancel: () => setState(() => _down = false),

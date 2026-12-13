@@ -77,3 +77,77 @@ class SplashPainter extends CustomPainter {
   @override
   bool shouldRepaint(SplashPainter old) => old.t != t;
 }
+
+/// Paper scraps thrown up from the middle that drift down and fade.
+class ConfettiPainter extends CustomPainter {
+  const ConfettiPainter(this.t, this.accent);
+  final double t;
+  final Color accent;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (t <= 0 || t >= 1) return;
+    final colours = [accent, Pz.ochre, Pz.brick, Pz.teal, Pz.sage];
+    final r = Random(7);
+    for (var i = 0; i < 70; i++) {
+      final dx = (r.nextDouble() - .5) * size.width * 1.1;
+      final up = (.2 + r.nextDouble() * .5) * size.height;
+      final at = Offset(
+        size.width / 2 + dx * Curves.easeOutCubic.transform(t),
+        size.height * .5 - up * 2.4 * t + up * 3 * t * t,
+      );
+      final spin = r.nextDouble() * pi + t * (4 + r.nextDouble() * 8);
+      canvas.save();
+      canvas.translate(at.dx, at.dy);
+      canvas.rotate(spin);
+      canvas.drawRect(
+        Rect.fromCenter(center: Offset.zero, width: 10, height: 5),
+        inkFill(
+          colours[i % colours.length].withValues(
+            alpha: ((1 - t) * 3).clamp(0, 1),
+          ),
+        ),
+      );
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(ConfettiPainter old) => old.t != t;
+}
+
+/// A ring that spreads from [at]; a new [trigger] plays it again.
+class TapRing extends StatelessWidget {
+  const TapRing({super.key, required this.trigger, required this.at});
+  final int trigger;
+  final Offset at;
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: TweenAnimationBuilder<double>(
+      key: ValueKey(trigger),
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 320),
+      builder: (_, t, _) => CustomPaint(painter: _RingPainter(t, at)),
+    ),
+  );
+}
+
+class _RingPainter extends CustomPainter {
+  const _RingPainter(this.t, this.at);
+  final double t;
+  final Offset at;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (t >= 1) return;
+    canvas.drawCircle(
+      at,
+      10 + 24 * Curves.easeOutCubic.transform(t),
+      inkStroke(3 * (1 - t) + .5, Pz.ink.withValues(alpha: .5 * (1 - t))),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter old) => old.t != t || old.at != at;
+}

@@ -63,7 +63,7 @@ class WinOverlay extends StatelessWidget {
   Widget build(BuildContext context) => Positioned.fill(
     child: TweenAnimationBuilder<double>(
       tween: Tween(begin: reducedMotion ? 1 : 0, end: 1),
-      duration: const Duration(milliseconds: 1200),
+      duration: const Duration(milliseconds: 1600),
       builder: (context, t, _) {
         final rise = Curves.easeOutBack.transform((t * 2.2 - .5).clamp(0, 1));
         return Stack(
@@ -124,6 +124,14 @@ class WinOverlay extends StatelessWidget {
                 ),
               ),
             ),
+            if (!reducedMotion)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: CustomPaint(
+                    painter: ConfettiPainter(t, accent),
+                  ),
+                ),
+              ),
           ],
         );
       },

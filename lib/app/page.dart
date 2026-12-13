@@ -78,7 +78,7 @@ class GlyphButton extends StatelessWidget {
     excludeSemantics: true,
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: onTap,
+      onTap: PressFeedback.wrap(context, onTap),
       child: Opacity(
         opacity: onTap == null ? .3 : 1,
         child: SizedBox(

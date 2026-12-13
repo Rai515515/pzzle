@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/game_ui.dart';
 import '../core/progress.dart';
-import '../ui/theme.dart';
+import '../ui/kit.dart';
 import 'feedback.dart';
 import 'home_screen.dart';
 import 'scope.dart';
@@ -24,10 +24,13 @@ class PzzleApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final home = HomeScreen(games: games);
+    final feedback = Feedbacker(progress, silent: silent);
     return AppScope(
       progress: progress,
-      feedback: Feedbacker(progress, silent: silent),
-      child: MaterialApp(
+      feedback: feedback,
+      child: PressFeedback(
+        onPress: () => feedback.play(Sfx.button),
+        child: MaterialApp(
         title: 'Pzzle',
         debugShowCheckedModeBanner: false,
         theme: buildPaperTheme(),
@@ -41,6 +44,7 @@ class PzzleApp extends StatelessWidget {
           ),
         ),
         home: showSplash ? SplashScreen(next: home) : home,
+        ),
       ),
     );
   }

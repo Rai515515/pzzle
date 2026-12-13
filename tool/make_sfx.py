@@ -1,4 +1,4 @@
-"""Synthesises the four app sounds (original work, no samples)."""
+"""Synthesises the app sounds (original work, no samples)."""
 import math, random, struct, wave, os
 RATE = 22050
 def save(name, data):
@@ -26,3 +26,5 @@ save('tap', tone(900, 0.07, 70, 0.35, noise=0.85))
 save('place', tone(330, 0.14, 38, 0.6, noise=0.25))
 save('invalid', mix((0, tone(150, 0.12, 30, 0.55, noise=0.3)), (0.09, tone(130, 0.14, 30, 0.5, noise=0.3))))
 save('win', mix(*[(i * 0.11, tone(f, 0.9, 5, 0.28)) for i, f in enumerate((523.25, 659.25, 783.99, 1046.5))]))
+save('button', tone(620, 0.06, 80, 0.4, noise=0.1))
+save('complete', mix(*[(d, tone(f, 0.7, 6, 0.24)) for d, f in ((0, 392.0), (0.09, 523.25), (0.18, 783.99))]))

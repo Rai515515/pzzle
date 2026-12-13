@@ -42,7 +42,10 @@ class _SokoBoardState extends State<SokoBoard> {
     builder: (context, box) {
       final s = widget.args.state;
       final layout = SokoLayout(box.biggest, s);
-      return Touch(
+      return Ease<SokoState>(
+        state: s,
+        still: widget.args.reducedMotion,
+        builder: (from, t) => Touch(
         label: 'Warehouse. Swipe or use the arrow keys.',
         onTap: (p) {
           for (var d = 0; d < 4; d++) {
@@ -67,12 +70,19 @@ class _SokoBoardState extends State<SokoBoard> {
         onDragEnd: () {
           if (_drag.distance > 18) widget.args.play(_direction(_drag));
         },
-        painter: Draw((canvas, size) => _paint(canvas, layout, s)),
+        painter: Draw((canvas, size) => _paint(canvas, layout, s, from, t)),
+        ),
       );
     },
   );
 
-  void _paint(Canvas canvas, SokoLayout layout, SokoState s) {
+  void _paint(
+    Canvas canvas,
+    SokoLayout layout,
+    SokoState s,
+    SokoState? from,
+    double t,
+  ) {
     final g = layout.grid;
     final c = g.cell;
     for (var i = 0; i < s.w * s.h; i++) {
@@ -115,10 +125,18 @@ class _SokoBoardState extends State<SokoBoard> {
         );
       }
     }
+    final left = from == null ? <int>{} : from.boxes.difference(s.boxes);
+    final came = from == null ? <int>{} : s.boxes.difference(from.boxes);
     for (final i in s.boxes) {
-      _crate(canvas, g.rect(i).deflate(c * .09), s.goals.contains(i), i);
+      var r = g.rect(i);
+      if (t < 1 && left.length == 1 && came.contains(i))
+        r = Rect.lerp(g.rect(left.first), r, t)!;
+      _crate(canvas, r.deflate(c * .09), s.goals.contains(i), i);
     }
-    _keeper(canvas, g.center(s.player), c, s.facing);
+    final keeper = from == null
+        ? g.center(s.player)
+        : Offset.lerp(g.center(from.player), g.center(s.player), t)!;
+    _keeper(canvas, keeper, c, s.facing);
     final hl = widget.args.highlight;
     for (var d = 0; d < 4; d++) {
       final r = layout.keys[d];

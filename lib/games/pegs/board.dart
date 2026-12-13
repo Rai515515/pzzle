@@ -47,7 +47,10 @@ class _PegBoardState extends State<PegBoard> {
     builder: (context, box) {
       final s = widget.args.state;
       final g = GridGeom(box.biggest, s.w, s.h, margin: 14);
-      return Touch(
+      return Ease<PegState>(
+        state: s,
+        still: widget.args.reducedMotion,
+        builder: (from, t) => Touch(
         label: '${s.pegs.length} pegs left. Tap a peg, then a hole.',
         onTap: (p) => _tap(g.indexAt(p)),
         onDragStart: (p) => setState(() {
@@ -60,14 +63,21 @@ class _PegBoardState extends State<PegBoard> {
           _last = null;
           if (cell != null && !s.pegs.contains(cell)) _tap(cell);
         },
-        painter: Draw((canvas, size) => _paint(canvas, g, s)),
+        painter: Draw((canvas, size) => _paint(canvas, g, s, from, t)),
+        ),
       );
     },
   );
 
   Offset? _last;
 
-  void _paint(Canvas canvas, GridGeom g, PegState s) {
+  void _paint(
+    Canvas canvas,
+    GridGeom g,
+    PegState s,
+    PegState? from,
+    double t,
+  ) {
     final c = g.cell;
     drawInked(
       canvas,
@@ -88,8 +98,20 @@ class _PegBoardState extends State<PegBoard> {
           inkStroke(3, Pz.ink),
         );
     }
+    final gone = from == null ? <int>{} : from.pegs.difference(s.pegs);
+    final came = from == null ? <int>{} : s.pegs.difference(from.pegs);
     for (final i in s.pegs) {
-      drawPeg(canvas, g.center(i), c, lifted: i == _picked);
+      var at = g.center(i);
+      // A jump empties two holes and fills one; the jumper is two away.
+      if (t < 1 && came.length == 1 && came.contains(i)) {
+        for (final j in gone) {
+          final dx = (j % s.w - i % s.w).abs(), dy = (j ~/ s.w - i ~/ s.w).abs();
+          if (dx == 2 || dy == 2)
+            at = Offset.lerp(g.center(j), at, t)! -
+                Offset(0, c * .6 * 4 * t * (1 - t));
+        }
+      }
+      drawPeg(canvas, at, c, lifted: i == _picked);
     }
     final hl = widget.args.highlight;
     if (hl != null) {
