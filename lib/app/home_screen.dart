@@ -3,11 +3,13 @@ import 'package:material_ui/material_ui.dart';
 import '../core/game_ui.dart';
 import '../ui/icons.dart';
 import '../ui/kit.dart';
+import 'home_actions.dart';
 import 'level_map_screen.dart';
 import 'page.dart';
 import 'poster_screen.dart';
 import 'scope.dart';
 import 'settings_screen.dart';
+import 'stats_screen.dart';
 
 /// The game grid.
 class HomeScreen extends StatelessWidget {
@@ -45,7 +47,21 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 InkButton(
+                  label: 'Stats',
+                  compact: true,
+                  fill: Pz.paperDeep,
+                  onTap: () => Navigator.push(
+                    context,
+                    paperRoute<void>(
+                      context,
+                      StatsScreen(games: games.length),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                InkButton(
                   label: 'Poster',
+                  compact: true,
                   fill: Pz.paperDeep,
                   onTap: () => Navigator.push(
                     context,
@@ -55,6 +71,7 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
+          HomeActions(games: games),
           Expanded(
             child: GridView.builder(
               padding: const EdgeInsets.fromLTRB(14, 4, 14, 20),

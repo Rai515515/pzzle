@@ -52,7 +52,7 @@ class SettingsScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Erase all stars and tutorials?',
+                'Erase all stars, streak and stats?',
                 textAlign: TextAlign.center,
                 style: Pz.title(24),
               ),

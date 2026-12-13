@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../ui/icons.dart';
 import '../ui/kit.dart';
 import 'effects.dart';
+import 'page.dart';
 
 void showRules(BuildContext context, String title, String rules) {
   showDialog<void>(
@@ -42,7 +44,6 @@ class WinOverlay extends StatelessWidget {
   const WinOverlay({
     super.key,
     required this.stars,
-    required this.bonus,
     required this.accent,
     required this.reducedMotion,
     required this.nextLabel,
@@ -51,7 +52,6 @@ class WinOverlay extends StatelessWidget {
     required this.onLevels,
   });
   final int? stars;
-  final bool bonus;
   final Color accent;
   final bool reducedMotion;
   final String? nextLabel;
@@ -101,13 +101,6 @@ class WinOverlay extends StatelessWidget {
                           progress: ((t - .45) / .55).clamp(0, 1),
                         ),
                       ],
-                      if (bonus) ...[
-                        const SizedBox(height: 6),
-                        Text(
-                          '+1 hint earned',
-                          style: Pz.text(15, Pz.teal, true),
-                        ),
-                      ],
                       const SizedBox(height: 14),
                       if (nextLabel != null)
                         InkButton(
@@ -136,5 +129,33 @@ class WinOverlay extends StatelessWidget {
         );
       },
     ),
+  );
+}
+
+/// Undo, redo, restart and hint under a level. A null action is greyed out.
+class PlayBar extends StatelessWidget {
+  const PlayBar({
+    super.key,
+    required this.onUndo,
+    required this.onRedo,
+    required this.onReset,
+    required this.onHint,
+    required this.hintsLeft,
+  });
+  final VoidCallback? onUndo;
+  final VoidCallback? onRedo;
+  final VoidCallback? onReset;
+  final VoidCallback? onHint;
+  final int hintsLeft;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+    children: [
+      GlyphButton(Glyph.undo, 'Undo', onUndo),
+      GlyphButton(Glyph.redo, 'Redo', onRedo),
+      GlyphButton(Glyph.reset, 'Reset', onReset),
+      GlyphButton(Glyph.hint, 'Hint', onHint, badge: '$hintsLeft'),
+    ],
   );
 }

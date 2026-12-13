@@ -28,6 +28,7 @@ class PzzleApp extends StatelessWidget {
     return AppScope(
       progress: progress,
       feedback: feedback,
+      gameIds: [for (final g in games) g.id],
       child: PressFeedback(
         onPress: () => feedback.play(Sfx.button),
         child: MaterialApp(

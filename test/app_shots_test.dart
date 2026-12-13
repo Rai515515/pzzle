@@ -3,6 +3,7 @@ import 'package:pzzle/app/home_screen.dart';
 import 'package:pzzle/app/level_map_screen.dart';
 import 'package:pzzle/app/poster_screen.dart';
 import 'package:pzzle/app/settings_screen.dart';
+import 'package:pzzle/app/stats_screen.dart';
 import 'package:pzzle/core/progress.dart';
 import 'package:pzzle/games/registry.dart';
 
@@ -22,6 +23,7 @@ void main() {
     'levelmap': LevelMapScreen(game: allGames.first),
     'poster': PosterScreen(games: allGames),
     'settings': const SettingsScreen(),
+    'stats': StatsScreen(games: allGames.length),
   };
   for (final entry in pages.entries) {
     testWidgets('${entry.key} screenshot', (tester) async {

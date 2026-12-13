@@ -25,6 +25,21 @@ class Session<S, M> {
   bool get canUndo => _moves.isNotEmpty;
   bool get canRedo => _redo.isNotEmpty;
 
+  /// Replays a saved attempt, stopping quietly at anything no longer legal.
+  void restore(List<Object?> moves, int savedMistakes) {
+    reset();
+    for (final m in moves) {
+      try {
+        if (!play(engine.decodeMove(m))) break;
+      } on Object {
+        break;
+      }
+    }
+    mistakes = savedMistakes;
+  }
+
+  List<Object> get encodedHistory => [for (final m in _moves) engine.encodeMove(m)];
+
   bool play(M move) {
     if (solved || lost) return false;
     final before = state;

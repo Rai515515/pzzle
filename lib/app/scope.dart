@@ -13,9 +13,13 @@ class AppScope extends InheritedNotifier<Progress> {
     super.key,
     required Progress progress,
     required this.feedback,
+    required this.gameIds,
     required super.child,
   }) : super(notifier: progress);
   final Feedbacker feedback;
+
+  /// Registry order, which the daily pick indexes into.
+  final List<String> gameIds;
   Progress get progress => notifier!;
 
   static AppScope of(BuildContext context) =>

@@ -2,13 +2,14 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../core/daily.dart';
 import '../core/game_ui.dart';
 import '../core/level.dart';
+import '../core/progress.dart';
 import '../core/session.dart';
-import '../ui/hand.dart';
 import '../ui/icons.dart';
 import '../ui/kit.dart';
-import 'effects.dart';
+import 'board_stage.dart';
 import 'feedback.dart';
 import 'page.dart';
 import 'play_widgets.dart';
@@ -38,12 +39,14 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
   M? _highlight;
   String? _note;
   int? _stars;
-  bool _bonus = false;
   Timer? _timer;
   Timer? _chime;
   bool _moved = false;
   Offset _touch = Offset.zero;
   int _ring = 0;
+  late final Progress _progress;
+  late final AppLifecycleListener _life;
+  final Stopwatch _watch = Stopwatch();
 
   GameUi<S, M> get game => widget.game;
   bool get _tutorial => _level == 0;
@@ -55,13 +58,42 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
   @override
   void initState() {
     super.initState();
+    _progress = context.getInheritedWidgetOfExactType<AppScope>()!.progress;
+    _life = AppLifecycleListener(
+      onHide: () {
+        _flushTime();
+        _watch.stop();
+      },
+      onShow: () {
+        if (_stars == null) _watch.start();
+      },
+    );
     _start();
+  }
+
+  void _flushTime() {
+    _progress.addPlayed(_watch.elapsedMilliseconds);
+    _watch.reset();
+  }
+
+  /// Written after every change, so closing the app loses nothing.
+  void _keep() {
+    if (_tutorial || _stars != null) return;
+    _flushTime();
+    _progress.saveLevel(
+      game.id,
+      _level,
+      _session.encodedHistory,
+      _session.mistakes,
+    );
   }
 
   @override
   void dispose() {
     _timer?.cancel();
     _chime?.cancel();
+    _flushTime();
+    _life.dispose();
     super.dispose();
   }
 
@@ -71,7 +103,6 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
     _ring = 0;
     _step = 0;
     _stars = null;
-    _bonus = false;
     _highlight = null;
     _note = null;
     _session = _tutorial
@@ -79,6 +110,12 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
             for (final s in _steps) s.move,
           ])
         : Session(game.engine, _data.data, _data.solution);
+    if (!_tutorial) {
+      final saved = _progress.saved(game.id, _level);
+      if (saved != null) _session.restore(saved.moves, saved.mistakes);
+      _session.hintsUsed = _progress.hintsUsed(game.id, _level);
+    }
+    _watch.start();
     _prepareStep();
   }
 
@@ -111,6 +148,8 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
   void _finishTutorial() {
     final scope = AppScope.of(context);
     _stars = 0;
+    _flushTime();
+    _watch.stop();
     // Saved after this frame so listeners never rebuild during a build.
     scheduleMicrotask(() => scope.progress.finishTutorial(game.id));
     _celebrate(scope.feedback);
@@ -145,7 +184,11 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
         _advance();
       } else {
         _highlight = null;
-        if (_session.solved) _win();
+        if (_session.solved) {
+          _win();
+        } else {
+          _keep();
+        }
       }
     });
     scope.feedback.play(ok ? Sfx.place : Sfx.invalid);
@@ -161,7 +204,16 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
       hints: _session.hintsUsed,
       mistakes: _session.mistakes,
     );
-    _bonus = scope.progress.record(game.id, _level, _stars!);
+    _flushTime();
+    _watch.stop();
+    _progress.record(game.id, _level, _stars!);
+    final day = dayNumber(DateTime.now());
+    if (scope.gameIds.isNotEmpty) {
+      final pick = dailyPick(day, scope.gameIds.length);
+      if (scope.gameIds[pick.game] == game.id && pick.level == _level) {
+        _progress.completeDaily(day);
+      }
+    }
     _celebrate(scope.feedback);
   }
 
@@ -175,14 +227,13 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
   }
 
   void _hint() {
-    final progress = AppScope.of(context).progress;
-    if (progress.hints <= 0) {
-      setState(() => _note = 'No hints left. Earn one with 3 stars.');
+    if (_progress.hintsLeft(game.id, _level) <= 0) {
+      setState(() => _note = 'No hints left on this level.');
       return;
     }
     final hint = _session.hint();
     if (hint == null) return;
-    progress.useHint();
+    _progress.useHint(game.id, _level);
     _session.hintsUsed++;
     setState(() {
       _highlight = hint.move;
@@ -196,6 +247,7 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
     action();
     _highlight = null;
     _note = null;
+    _keep();
   });
 
   String get _status {
@@ -209,7 +261,7 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
 
   @override
   Widget build(BuildContext context) {
-    final progress = AppScope.of(context).progress;
+    AppScope.of(context); // rebuild when hints or settings change
     final still = reducedMotionOf(context);
     final title = _tutorial
         ? '${game.title} · Tutorial'
@@ -249,94 +301,39 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
                 ),
               ),
               Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Pulse(
-                    active: _session.solved && !still,
-                    child: Shaker(
-                      trigger: _shake,
-                      enabled: !still,
-                      child: LayoutBuilder(
-                        builder: (context, box) {
-                          final size = box.biggest;
-                          final hand = _current != null && _highlight != null;
-                          return Stack(
-                            clipBehavior: Clip.none,
-                            children: [
-                              Positioned.fill(
-                                child: Listener(
-                                  onPointerDown: (e) {
-                                    _moved = false;
-                                    _touch = e.localPosition;
-                                  },
-                                  onPointerUp: (e) =>
-                                      _released(e.localPosition),
-                                  child: game.buildBoard(
-                                    context,
-                                    BoardArgs<S, M>(
-                                      state: _session.state,
-                                      play: _play,
-                                      highlight: _highlight,
-                                      solved: _session.solved,
-                                      reducedMotion: still,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              if (_ring > 0 && !still)
-                                Positioned.fill(
-                                  child: TapRing(trigger: _ring, at: _touch),
-                                ),
-                              if (hand)
-                                Positioned.fill(
-                                  child: HandOverlay(
-                                    key: ValueKey(_step),
-                                    path: game.handPath(
-                                      _session.state,
-                                      _highlight as M,
-                                      size,
-                                    ),
-                                    reducedMotion: still,
-                                  ),
-                                ),
-                            ],
-                          );
-                        },
-                      ),
-                    ),
-                  ),
+                child: BoardStage<S, M>(
+                  game: game,
+                  state: _session.state,
+                  play: _play,
+                  highlight: _highlight,
+                  solved: _session.solved,
+                  still: still,
+                  shake: _shake,
+                  handStep: _current != null && _highlight != null
+                      ? _step
+                      : null,
+                  ring: _ring,
+                  ringAt: _touch,
+                  onDown: (at) {
+                    _moved = false;
+                    _touch = at;
+                  },
+                  onUp: _released,
                 ),
               ),
               if (!_tutorial)
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    GlyphButton(
-                      Glyph.undo,
-                      'Undo',
-                      _session.canUndo && _stars == null
-                          ? () => _change(_session.undo)
-                          : null,
-                    ),
-                    GlyphButton(
-                      Glyph.redo,
-                      'Redo',
-                      _session.canRedo && _stars == null
-                          ? () => _change(_session.redo)
-                          : null,
-                    ),
-                    GlyphButton(
-                      Glyph.reset,
-                      'Reset',
-                      _stars == null ? () => _change(_session.reset) : null,
-                    ),
-                    GlyphButton(
-                      Glyph.hint,
-                      'Hint',
-                      _stars == null ? _hint : null,
-                      badge: '${progress.hints}',
-                    ),
-                  ],
+                PlayBar(
+                  onUndo: _session.canUndo && _stars == null
+                      ? () => _change(_session.undo)
+                      : null,
+                  onRedo: _session.canRedo && _stars == null
+                      ? () => _change(_session.redo)
+                      : null,
+                  onReset: _stars == null
+                      ? () => _change(_session.reset)
+                      : null,
+                  onHint: _stars == null ? _hint : null,
+                  hintsLeft: _progress.hintsLeft(game.id, _level),
                 ),
               const SizedBox(height: 6),
             ],
@@ -344,7 +341,6 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
           if (_stars != null)
             WinOverlay(
               stars: _tutorial ? null : _stars,
-              bonus: _bonus,
               accent: game.accent,
               reducedMotion: still,
               nextLabel: _tutorial

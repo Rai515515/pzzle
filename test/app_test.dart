@@ -47,25 +47,18 @@ void main() {
   test('levels unlock in order and progress survives a restart', () async {
     SharedPreferences.setMockInitialValues({});
     final first = await Progress.load();
-    expect(first.unlocked('sudoku', 1), isFalse);
-    first.finishTutorial('sudoku');
     expect(first.unlocked('sudoku', 1), isTrue);
+    first.finishTutorial('sudoku');
     expect(first.unlocked('sudoku', 2), isFalse);
-    expect(
-      first.record('sudoku', 1, 3),
-      isTrue,
-      reason: 'first 3 stars gives a hint',
-    );
-    expect(first.record('sudoku', 1, 3), isFalse);
+    first.record('sudoku', 1, 3);
     final again = await Progress.load();
     expect(again.unlocked('sudoku', 2), isTrue);
     expect(again.stars('sudoku', 1), 3);
-    expect(again.hints, Progress.startingHints + 1);
     again.reset();
     expect((await Progress.load()).totalStars, 0);
   });
 
-  testWidgets('home to level map: levels locked until the tutorial', (
+  testWidgets('home to level map: only level 1 is open at first', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
@@ -76,6 +69,10 @@ void main() {
     expect(find.text('Start the tutorial'), findsOneWidget);
     expect(
       find.bySemanticsLabel(RegExp('Level 1, .*, locked')),
+      findsNothing,
+    );
+    expect(
+      find.bySemanticsLabel(RegExp('Level 2, .*, locked')),
       findsOneWidget,
     );
     semantics.dispose();

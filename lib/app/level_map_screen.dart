@@ -4,8 +4,8 @@ import '../core/game_ui.dart';
 import '../core/level.dart';
 import '../ui/icons.dart';
 import '../ui/kit.dart';
+import 'open_level.dart';
 import 'page.dart';
-import 'play_screen.dart';
 import 'scope.dart';
 
 /// Tutorial first, then five levels along a path.
@@ -20,13 +20,8 @@ class LevelMapScreen extends StatefulWidget {
 class _LevelMapScreenState extends State<LevelMapScreen> {
   late final Future<GamePack> _pack = loadPack(widget.game.id);
 
-  void _open(GamePack pack, int level) {
-    final page = widget.game.open<Widget>(
-      <S, M>(GameUi<S, M> ui) =>
-          PlayScreen<S, M>(game: ui, pack: pack, level: level),
-    );
-    Navigator.push(context, paperRoute<void>(context, page));
-  }
+  void _open(GamePack pack, int level) =>
+      pushLevel(context, widget.game, pack, level);
 
   @override
   Widget build(BuildContext context) {
