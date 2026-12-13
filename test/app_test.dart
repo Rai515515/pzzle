@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pzzle/app/app.dart';
@@ -22,6 +23,8 @@ void main() {
     tester.view.physicalSize = const Size(780, 1688);
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
+    // A load cached by an earlier test belongs to its fake clock and never completes.
+    rootBundle.clear();
     await tester.pumpWidget(
       PzzleApp(
         progress: progress,
@@ -85,6 +88,8 @@ void main() {
     final game = allGames.firstWhere((g) => g.id == 'lightsout');
     final pack = readPack(game.id);
     await tester.scrollUntilVisible(find.text(game.title), 200);
+    await tester.ensureVisible(find.text(game.title));
+    await settle(tester);
     await tester.tap(find.text(game.title));
     await settle(tester);
     await tester.tap(find.text('Start the tutorial'));
@@ -109,6 +114,8 @@ void main() {
     await open(tester, Progress()..reducedMotion = true);
     for (final game in allGames) {
       await tester.scrollUntilVisible(find.text(game.title), 150);
+      await tester.ensureVisible(find.text(game.title));
+      await settle(tester);
       await tester.tap(find.text(game.title));
       await settle(tester);
       expect(tester.takeException(), isNull, reason: game.id);
