@@ -20,5 +20,16 @@ flutter:
   uses-material-design: true
   assets:
     - assets/levels/
-    - assets/campaigns/
-    - assets/words.txt
+    - assets/sfx/
+    - assets/archive/levels/
+    - assets/archive/campaigns/
+    - assets/archive/words.txt
+  fonts:
+    - family: PatrickHand
+      fonts:
+        - asset: assets/fonts/PatrickHand-Regular.ttf
+    - family: Atkinson
+      fonts:
+        - asset: assets/fonts/AtkinsonHyperlegible-Regular.ttf
+        - asset: assets/fonts/AtkinsonHyperlegible-Bold.ttf
+          weight: 700
