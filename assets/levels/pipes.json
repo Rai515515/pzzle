@@ -1,0 +1,83 @@
+{
+ "game": "pipes",
+ "tutorial": {
+  "data": {"w": 3, "h": 3, "source": 2, "tiles": [2, 10, 12, 4, 4, 5, 9, 7, 12]},
+  "demo": 2,
+  "texts": ["Tap a pipe to turn it.", "Your turn: join every pipe to the source."],
+  "steps": [
+   {"move": 6, "text": "Tap a pipe to turn it.", "demo": true},
+   {"move": 7, "text": "Your turn: join every pipe to the source.", "demo": true},
+   {"move": 7, "text": "Your turn: join every pipe to the source.", "demo": false},
+   {"move": 7, "text": "Your turn: join every pipe to the source.", "demo": false},
+   {"move": 8, "text": "Your turn: join every pipe to the source.", "demo": false}
+  ]
+ },
+ "levels": [
+  {
+   "id": 1,
+   "title": "First drips",
+   "concept": "Turn each piece until nothing leaks",
+   "par": 28,
+   "data": {"w": 4, "h": 4, "source": 1, "tiles": [8, 13, 5, 4, 1, 13, 2, 2, 14, 13, 7, 3, 9, 2, 9, 2]},
+   "solution": [0, 0, 1, 1, 1, 2, 3, 4, 4, 5, 5, 6, 6, 7, 8, 8, 8, 9, 10, 11, 11, 11, 12, 13, 13, 14, 15, 15],
+   "evidence": "unique"
+  },
+  {
+   "id": 2,
+   "title": "Dead ends",
+   "concept": "Lamps at the ends must all be fed",
+   "par": 26,
+   "data": {
+    "w": 5,
+    "h": 5,
+    "source": 7,
+    "tiles": [3, 5, 2, 6, 3, 14, 10, 14, 11, 4, 13, 12, 5, 11, 4, 5, 5, 1, 8, 8, 1, 12, 5, 5, 9]
+   },
+   "solution": [0, 1, 2, 2, 4, 4, 5, 5, 5, 8, 8, 8, 9, 9, 10, 10, 13, 14, 18, 19, 19, 19, 21, 21, 22, 23],
+   "evidence": "unique"
+  },
+  {
+   "id": 3,
+   "title": "Longer runs",
+   "concept": "Edges are walls: start there",
+   "par": 52,
+   "data": {
+    "w": 6,
+    "h": 6,
+    "source": 15,
+    "tiles": [1, 12, 2, 11, 10, 2, 1, 3, 3, 13, 11, 1, 9, 14, 14, 11, 9, 2, 4, 6, 3, 7, 11, 12, 8, 14, 13, 1, 5, 4, 8, 9, 1, 5, 13, 1]
+   },
+   "solution": [0, 3, 3, 5, 5, 6, 6, 8, 8, 9, 9, 10, 10, 11, 11, 11, 12, 14, 14, 15, 15, 15, 16, 17, 17, 18, 18, 18, 19, 19, 20, 21, 21, 21, 22, 22, 24, 24, 26, 27, 27, 27, 29, 29, 30, 30, 32, 33, 34, 35, 35, 35],
+   "evidence": "unique"
+  },
+  {
+   "id": 4,
+   "title": "Round the back",
+   "concept": "New: pipes wrap from one side to the other",
+   "par": 31,
+   "data": {
+    "w": 5,
+    "h": 5,
+    "source": 19,
+    "tiles": [10, 13, 1, 1, 14, 2, 1, 8, 14, 6, 4, 2, 5, 6, 3, 2, 5, 10, 5, 11, 6, 13, 5, 10, 7],
+    "wrap": true
+   },
+   "solution": [0, 1, 1, 2, 2, 2, 3, 4, 5, 5, 5, 7, 7, 9, 9, 10, 12, 13, 13, 14, 16, 18, 19, 19, 19, 21, 21, 21, 22, 24, 24],
+   "evidence": "unique"
+  },
+  {
+   "id": 5,
+   "title": "Waterworks",
+   "concept": "A large network: one answer only",
+   "par": 71,
+   "data": {
+    "w": 7,
+    "h": 8,
+    "source": 50,
+    "tiles": [4, 5, 10, 11, 5, 5, 1, 8, 12, 1, 13, 4, 14, 8, 8, 14, 6, 7, 1, 14, 2, 6, 5, 13, 11, 7, 11, 4, 5, 1, 12, 1, 4, 6, 9, 5, 7, 11, 5, 7, 8, 4, 10, 5, 4, 3, 9, 6, 5, 6, 7, 5, 13, 4, 9, 6]
+   },
+   "solution": [0, 0, 0, 1, 3, 3, 4, 5, 6, 6, 6, 7, 7, 9, 11, 11, 11, 14, 14, 15, 15, 16, 18, 18, 18, 19, 19, 19, 20, 20, 22, 23, 25, 26, 26, 26, 29, 29, 30, 30, 30, 31, 31, 31, 32, 32, 33, 33, 33, 38, 39, 42, 44, 44, 44, 45, 45, 46, 47, 49, 49, 49, 50, 50, 50, 51, 52, 53, 54, 55, 55],
+   "evidence": "unique"
+  }
+ ]
+}
