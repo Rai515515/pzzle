@@ -40,9 +40,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: gate0-output
+          name: screens
           if-no-files-found: ignore
           path: |
-            pubspec.lock
             docs/screens/
-            build/app/outputs/flutter-apk/*.apk
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: apk
+          if-no-files-found: ignore
+          path: build/app/outputs/flutter-apk/*.apk

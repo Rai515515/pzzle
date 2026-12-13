@@ -12,7 +12,6 @@ import 'shell/settings_screen.dart';
 import 'shell/theme.dart';
 import 'shell/tutorial_screen.dart';
 
-
 class PzzleApp extends StatefulWidget {
   const PzzleApp({super.key, this.modes = const [], this.store});
   final List<PuzzleMode> modes;

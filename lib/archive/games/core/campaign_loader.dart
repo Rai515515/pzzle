@@ -10,7 +10,9 @@ class CampaignLoader {
   final AssetBundle _bundle;
 
   Future<List<CampaignLevel>> load(String gameId) async {
-    final raw = await _bundle.loadString('assets/archive/campaigns/$gameId.json');
+    final raw = await _bundle.loadString(
+      'assets/archive/campaigns/$gameId.json',
+    );
     final document = jsonDecode(raw);
     if (document is! Map<String, dynamic> || document['gameId'] != gameId) {
       throw FormatException('Campaign identity does not match "$gameId".');

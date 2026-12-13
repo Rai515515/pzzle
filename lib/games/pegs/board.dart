@@ -71,12 +71,7 @@ class _PegBoardState extends State<PegBoard> {
     final c = g.cell;
     drawInked(
       canvas,
-      inkCirclePath(
-        g.bounds.center,
-        g.bounds.longestSide * .68,
-        seed: 101,
-        amp: 5,
-      ),
+      inkRectPath(g.bounds.inflate(10), seed: 101, radius: c),
       const Color(0xFFC9985F),
       width: 3,
     );

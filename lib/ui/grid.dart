@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 
 import 'ink.dart';
@@ -97,8 +98,9 @@ class Touch extends StatelessWidget {
       label: label,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
+        // Report where the finger landed, not where the drag was recognised.
+        dragStartBehavior: DragStartBehavior.down,
         onTapUp: onTap == null ? null : (d) => onTap!(d.localPosition),
-        onPanDown: null,
         onPanStart: drags ? (d) => onDragStart!(d.localPosition) : null,
         onPanUpdate: drags ? (d) => onDragUpdate?.call(d.localPosition) : null,
         onPanEnd: drags ? (_) => onDragEnd?.call() : null,
