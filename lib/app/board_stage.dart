@@ -71,7 +71,7 @@ class BoardStage<S, M> extends StatelessWidget {
               if (handStep != null)
                 Positioned.fill(
                   child: HandOverlay(
-                    key: ValueKey(handStep),
+                    key: ValueKey<int>(handStep!),
                     path: game.handPath(state, highlight as M, box.biggest),
                     reducedMotion: still,
                   ),

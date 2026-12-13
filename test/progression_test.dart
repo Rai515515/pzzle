@@ -95,8 +95,16 @@ void main() {
   test('a half-played level survives a restart of the app', () async {
     SharedPreferences.setMockInitialValues({});
     final first = await Progress.load();
-    final session = Session(game.engine, level.data, level.solution);
-    expect(session.play(game.engine.decodeMove(level.solution.first)), isTrue);
+    // Typed through open(): an untyped Session cannot hold a game's moves.
+    Session<dynamic, dynamic> attempt() => game.open<Session<dynamic, dynamic>>(
+      <S, M>(GameUi<S, M> ui) =>
+          Session<S, M>(ui.engine, level.data, level.solution),
+    );
+    final session = attempt();
+    expect(
+      session.play(session.engine.decodeMove(level.solution.first)),
+      isTrue,
+    );
     first.saveLevel(game.id, 1, session.encodedHistory, 2);
     first.useHint(game.id, 1);
     first.addPlayed(65000);
@@ -104,7 +112,7 @@ void main() {
     final again = await Progress.load();
     expect(again.resumable, (game: game.id, level: 1));
     final saved = again.saved(game.id, 1)!;
-    final restored = Session(game.engine, level.data, level.solution)
+    final restored = attempt()
       ..restore(saved.moves, saved.mistakes);
     expect(restored.encodedHistory, session.encodedHistory);
     expect(restored.mistakes, 2);
