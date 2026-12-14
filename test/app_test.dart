@@ -36,9 +36,9 @@ void main() {
     await settle(tester);
   }
 
-  test('there are twenty distinct games', () {
-    expect(allGames.length, 20);
-    expect({for (final g in allGames) g.id}.length, 20);
+  test('there are twenty-five distinct games', () {
+    expect(allGames.length, 25);
+    expect({for (final g in allGames) g.id}.length, 25);
     for (final g in allGames) {
       expect(readPack(g.id).levels.length, 5, reason: g.id);
     }
@@ -67,10 +67,7 @@ void main() {
     await tester.tap(find.text(allGames.first.title));
     await settle(tester);
     expect(find.text('Start the tutorial'), findsOneWidget);
-    expect(
-      find.bySemanticsLabel(RegExp('Level 1, .*, locked')),
-      findsNothing,
-    );
+    expect(find.bySemanticsLabel(RegExp('Level 1, .*, locked')), findsNothing);
     expect(
       find.bySemanticsLabel(RegExp('Level 2, .*, locked')),
       findsOneWidget,

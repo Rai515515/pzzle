@@ -4,6 +4,9 @@ import 'blockfit/ui.dart';
 import 'bridges/ui.dart';
 import 'codebreaker/ui.dart';
 import 'flow/ui.dart';
+import 'hanoi/ui.dart';
+import 'iceslide/ui.dart';
+import 'jugs/ui.dart';
 import 'kakuro/ui.dart';
 import 'laser/ui.dart';
 import 'lightsout/ui.dart';
@@ -14,6 +17,8 @@ import 'parking/ui.dart';
 import 'pegs/ui.dart';
 import 'pipes/ui.dart';
 import 'queens/ui.dart';
+import 'river/ui.dart';
+import 'slide/ui.dart';
 import 'sokoban/ui.dart';
 import 'sudoku/ui.dart';
 import 'tango/ui.dart';
@@ -42,4 +47,9 @@ final List<GameUi<dynamic, dynamic>> allGames = [
   const PegsUi(),
   const BlockFitUi(),
   const LaserUi(),
+  const SlideUi(),
+  const HanoiUi(),
+  const JugsUi(),
+  const RiverUi(),
+  const IceSlideUi(),
 ];

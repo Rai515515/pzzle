@@ -1,0 +1,59 @@
+{
+ "game": "slide",
+ "tutorial": {
+  "data": {"w": 2, "h": 2, "tiles": [0, 1, 3, 2]},
+  "demo": 1,
+  "texts": ["Tap a tile beside the gap to push it.", "Your turn: put 1, 2, 3 in order."],
+  "steps": [
+   {"move": 1, "text": "Tap a tile beside the gap to push it.", "demo": true},
+   {"move": 3, "text": "Your turn: put 1, 2, 3 in order.", "demo": false}
+  ]
+ },
+ "levels": [
+  {
+   "id": 1,
+   "title": "First shoves",
+   "concept": "Tiles move only into the gap",
+   "par": 7,
+   "data": {"w": 3, "h": 2, "tiles": [2, 4, 0, 1, 5, 3]},
+   "solution": [5, 4, 1, 0, 3, 4, 5],
+   "evidence": "optimal"
+  },
+  {
+   "id": 2,
+   "title": "Square tray",
+   "concept": "Nine squares give more room",
+   "par": 8,
+   "data": {"w": 3, "h": 3, "tiles": [0, 6, 2, 1, 4, 3, 7, 5, 8]},
+   "solution": [3, 4, 1, 2, 5, 4, 7, 8],
+   "evidence": "optimal"
+  },
+  {
+   "id": 3,
+   "title": "The long tray",
+   "concept": "Turning tiles round a narrow loop",
+   "par": 14,
+   "data": {"w": 4, "h": 2, "tiles": [5, 1, 7, 6, 2, 0, 4, 3]},
+   "solution": [4, 0, 1, 2, 3, 7, 6, 2, 1, 5, 6, 2, 3, 7],
+   "evidence": "optimal"
+  },
+  {
+   "id": 4,
+   "title": "Corner work",
+   "concept": "Set the top row, then leave it",
+   "par": 16,
+   "data": {"w": 3, "h": 3, "tiles": [0, 3, 5, 4, 2, 8, 7, 6, 1]},
+   "solution": [3, 4, 5, 8, 7, 4, 5, 2, 1, 4, 3, 0, 1, 4, 5, 8],
+   "evidence": "optimal"
+  },
+  {
+   "id": 5,
+   "title": "Deep shuffle",
+   "concept": "Breaking a row to fix it",
+   "par": 22,
+   "data": {"w": 3, "h": 3, "tiles": [0, 4, 8, 6, 3, 5, 7, 2, 1]},
+   "solution": [1, 4, 7, 8, 5, 2, 1, 4, 7, 8, 5, 2, 1, 4, 3, 0, 1, 2, 5, 4, 7, 8],
+   "evidence": "optimal"
+  }
+ ]
+}

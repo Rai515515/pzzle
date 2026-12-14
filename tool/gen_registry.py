@@ -2,7 +2,8 @@
 import os, re
 ORDER = ['sudoku', 'nonogram', 'mines', 'flow', 'watersort', 'parking', 'sokoban', 'arrows', 'queens',
          'tango', 'kakuro', 'bridges', 'lightup', 'lightsout', 'pipes', 'codebreaker', 'untangle',
-         'pegs', 'blockfit', 'laser']
+         'pegs', 'blockfit', 'laser',
+         'slide', 'hanoi', 'jugs', 'river', 'iceslide']
 have = [g for g in ORDER if os.path.exists(f'lib/games/{g}/ui.dart')]
 cls = {g: re.search(r'class (\w+Ui) extends', open(f'lib/games/{g}/ui.dart').read()).group(1) for g in have}
 out = "import '../core/game_ui.dart';\n" + ''.join(f"import '{g}/ui.dart';\n" for g in sorted(have))

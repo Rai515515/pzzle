@@ -345,7 +345,9 @@ class _PlayScreenState<S, M> extends State<PlayScreen<S, M>> {
               reducedMotion: still,
               nextLabel: _tutorial
                   ? 'Play level 1'
-                  : (_level < 5 ? 'Next level' : null),
+                  : (_level < 5 && _progress.unlocked(game.id, _level + 1)
+                        ? 'Next level'
+                        : null),
               onNext: () => setState(() {
                 _level++;
                 _start();

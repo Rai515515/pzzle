@@ -112,8 +112,7 @@ void main() {
     final again = await Progress.load();
     expect(again.resumable, (game: game.id, level: 1));
     final saved = again.saved(game.id, 1)!;
-    final restored = attempt()
-      ..restore(saved.moves, saved.mistakes);
+    final restored = attempt()..restore(saved.moves, saved.mistakes);
     expect(restored.encodedHistory, session.encodedHistory);
     expect(restored.mistakes, 2);
     expect(again.hintsLeft(game.id, 1), 2);
@@ -123,6 +122,12 @@ void main() {
     final wiped = await Progress.load();
     expect(wiped.resumable, isNull);
     expect(wiped.playedMs, 0);
+  });
+
+  test('a level solved out of order does not open the one after it', () {
+    final p = Progress()..record('tango', 4, 3);
+    expect(p.unlocked('tango', 4), isTrue);
+    expect(p.unlocked('tango', 5), isFalse);
   });
 
   testWidgets('leaving a level and coming back keeps the move', (tester) async {

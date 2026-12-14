@@ -1,0 +1,60 @@
+{
+ "game": "hanoi",
+ "tutorial": {
+  "data": {"pegs": [[2, 1], [], []], "goal": 2},
+  "demo": 1,
+  "texts": ["Only the top disc of a peg can move.", "Now put the big one on the star."],
+  "steps": [
+   {"move": [0, 1], "text": "Only the top disc of a peg can move.", "demo": true},
+   {"move": [0, 2], "text": "Now put the big one on the star.", "demo": false},
+   {"move": [1, 2], "text": "Now put the big one on the star.", "demo": false}
+  ]
+ },
+ "levels": [
+  {
+   "id": 1,
+   "title": "Three rings",
+   "concept": "Never put a big disc on a small one",
+   "par": 7,
+   "data": {"pegs": [[3, 2, 1], [], []], "goal": 2},
+   "solution": [[0, 2], [0, 1], [2, 1], [0, 2], [1, 0], [1, 2], [0, 2]],
+   "evidence": "optimal"
+  },
+  {
+   "id": 2,
+   "title": "Spilt tower",
+   "concept": "Start from a scattered stack",
+   "par": 5,
+   "data": {"pegs": [[1], [3], [2]], "goal": 0},
+   "solution": [[0, 2], [1, 0], [2, 1], [2, 0], [1, 0]],
+   "evidence": "optimal"
+  },
+  {
+   "id": 3,
+   "title": "Four rings",
+   "concept": "Every extra disc doubles the work",
+   "par": 15,
+   "data": {"pegs": [[4, 3, 2, 1], [], []], "goal": 2},
+   "solution": [[0, 1], [0, 2], [1, 2], [0, 1], [2, 0], [2, 1], [0, 1], [0, 2], [1, 2], [1, 0], [2, 0], [1, 2], [0, 1], [0, 2], [1, 2]],
+   "evidence": "optimal"
+  },
+  {
+   "id": 4,
+   "title": "A spare peg",
+   "concept": "A fourth peg changes the plan",
+   "par": 13,
+   "data": {"pegs": [[5, 4, 3, 2, 1], [], [], []], "goal": 3},
+   "solution": [[0, 1], [0, 2], [0, 3], [1, 2], [0, 1], [3, 1], [0, 3], [1, 0], [1, 3], [0, 3], [2, 0], [2, 3], [0, 3]],
+   "evidence": "optimal"
+  },
+  {
+   "id": 5,
+   "title": "Untidy five",
+   "concept": "Five scattered discs, three pegs",
+   "par": 31,
+   "data": {"pegs": [[5, 2], [4, 1], [3]], "goal": 1},
+   "solution": [[1, 2], [0, 1], [2, 1], [2, 0], [1, 2], [1, 0], [2, 0], [1, 2], [0, 2], [0, 1], [2, 1], [0, 2], [1, 0], [1, 2], [0, 2], [0, 1], [2, 0], [2, 1], [0, 1], [2, 0], [1, 2], [1, 0], [2, 0], [2, 1], [0, 1], [0, 2], [1, 2], [0, 1], [2, 0], [2, 1], [0, 1]],
+   "evidence": "optimal"
+  }
+ ]
+}

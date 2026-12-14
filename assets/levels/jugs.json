@@ -1,0 +1,59 @@
+{
+ "game": "jugs",
+ "tutorial": {
+  "data": {"caps": [3, 2], "fill": [0, 0], "goal": 1, "tap": true},
+  "demo": 1,
+  "texts": ["Tap the tap, then a jug, to fill it.", "Now pour into the small jug."],
+  "steps": [
+   {"move": [-1, 0], "text": "Tap the tap, then a jug, to fill it.", "demo": true},
+   {"move": [0, 1], "text": "Now pour into the small jug.", "demo": false}
+  ]
+ },
+ "levels": [
+  {
+   "id": 1,
+   "title": "Kitchen puzzle",
+   "concept": "What is left over is a measure",
+   "par": 6,
+   "data": {"caps": [5, 3], "fill": [0, 0], "goal": 4, "tap": true},
+   "solution": [[-1, 0], [0, 1], [1, -1], [0, 1], [-1, 0], [0, 1]],
+   "evidence": "optimal"
+  },
+  {
+   "id": 2,
+   "title": "Three jugs",
+   "concept": "No tap: only pour between jugs",
+   "par": 6,
+   "data": {"caps": [8, 5, 3], "fill": [8, 0, 0], "goal": 4, "tap": false},
+   "solution": [[0, 1], [1, 2], [2, 0], [1, 2], [0, 1], [1, 2]],
+   "evidence": "optimal"
+  },
+  {
+   "id": 3,
+   "title": "Awkward pair",
+   "concept": "Count in steps of the smaller jug",
+   "par": 8,
+   "data": {"caps": [7, 4], "fill": [0, 0], "goal": 5, "tap": true},
+   "solution": [[-1, 1], [1, 0], [-1, 1], [1, 0], [0, -1], [1, 0], [-1, 1], [1, 0]],
+   "evidence": "optimal"
+  },
+  {
+   "id": 4,
+   "title": "Nine and four",
+   "concept": "Longer chains of pouring",
+   "par": 8,
+   "data": {"caps": [9, 4], "fill": [0, 0], "goal": 6, "tap": true},
+   "solution": [[-1, 0], [0, 1], [1, -1], [0, 1], [1, -1], [0, 1], [-1, 0], [0, 1]],
+   "evidence": "optimal"
+  },
+  {
+   "id": 5,
+   "title": "Shared barrel",
+   "concept": "Split a full jug with no tap",
+   "par": 8,
+   "data": {"caps": [10, 7, 3], "fill": [10, 0, 0], "goal": 5, "tap": false},
+   "solution": [[0, 1], [1, 2], [2, 0], [1, 2], [2, 0], [1, 2], [0, 1], [1, 2]],
+   "evidence": "optimal"
+  }
+ ]
+}

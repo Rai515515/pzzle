@@ -56,3 +56,21 @@ def dumps(value, indent=0):
     if all(not isinstance(v, (dict, str)) for v in value):
         return flat
     return '[\n' + ',\n'.join(pad + dumps(v, indent + 1) for v in value) + '\n' + ' ' * indent + ']'
+
+
+def shortest(start, neighbours, goal):
+    """Breadth-first: the fewest moves from start to a goal state, or None.
+    neighbours(state) yields (move, next_state)."""
+    paths, frontier = {start: []}, [start]
+    while frontier:
+        nxt = []
+        for state in frontier:
+            for move, after in neighbours(state):
+                if after in paths:
+                    continue
+                paths[after] = paths[state] + [move]
+                if goal(after):
+                    return paths[after]
+                nxt.append(after)
+        frontier = nxt
+    return None

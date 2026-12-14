@@ -1,0 +1,10 @@
+{
+ "levels": [
+  {"id": 1, "moves": [5, 1, 3, 5, 9, 1, 5], "evidence": "optimal"},
+  {"id": 2, "moves": [7, 3, 11, 5, 21], "evidence": "optimal"},
+  {"id": 3, "moves": [9, 1, 48, 8, 3, 17, 5, 32, 24, 1, 33], "evidence": "optimal"},
+  {"id": 4, "moves": [12, 4, 1, 8, 12, 4, 2, 8, 12], "evidence": "optimal"},
+  {"id": 5, "moves": [9, 1, 48, 8, 6, 18, 3, 32, 24, 4, 36], "evidence": "optimal"}
+ ],
+ "tutorial": {"moves": [3, 1, 5]}
+}
