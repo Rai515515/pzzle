@@ -12,6 +12,7 @@ import 'package:pzzle/core/game_ui.dart';
 import 'package:pzzle/core/progress.dart';
 import 'package:pzzle/games/codebreaker/board.dart';
 import 'package:pzzle/games/blockfit/board.dart';
+import 'package:pzzle/games/bridges/board.dart';
 import 'package:pzzle/games/kakuro/board.dart';
 import 'package:pzzle/games/mines/board.dart';
 import 'package:pzzle/games/nonogram/board.dart';
@@ -184,6 +185,13 @@ void main() {
                   await at(l.keys[c].center);
                 }
                 await at(l.checkKey.center);
+              case 'bridges':
+                final g = seaGeom(size, state);
+                final a = islandAt(g, state, move.a as int);
+                final b = islandAt(g, state, move.b as int);
+                await at(a);
+                await at(b);
+                path = [rect.topLeft + a, rect.topLeft + b];
               case 'blockfit':
                 final l = FitLayout(size, state);
                 if (move.origin as int >= 0) {
@@ -211,7 +219,12 @@ void main() {
                 await gesture(path);
             }
             for (var k = 0; k < 4 && !done(); k++) {
-              await gesture(path.length > 1 ? path : [path.last]);
+              if (game.id == 'bridges') {
+                await gesture([path.first]);
+                await gesture([path.last]);
+              } else {
+                await gesture(path.length > 1 ? path : [path.last]);
+              }
             }
             if (!done()) throw StateError('move $i ($want) did not register');
           }
