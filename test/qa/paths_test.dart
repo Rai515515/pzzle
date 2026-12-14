@@ -136,11 +136,12 @@ void main() {
           rec['par'] = pack.levels[level - 1].par;
           for (var i = 0; i < solution.length; i++) {
             final want = jsonEncode(solution[i]);
+            final before = progress.saved(game.id, level)?.moves.length ?? 0;
             bool done() {
               if (find.byType(WinOverlay).evaluate().isNotEmpty) return true;
               final s = progress.saved(game.id, level);
               return s != null &&
-                  s.moves.length == i + 1 &&
+                  s.moves.length > before &&
                   jsonEncode(s.moves.last) == want;
             }
 
@@ -148,7 +149,7 @@ void main() {
             final size = rect.size;
             final dynamic state = (tester.widget(stage) as dynamic).state;
             late final dynamic move;
-            late final List<Offset> path;
+            late List<Offset> path;
             game.open(<S, M>(GameUi<S, M> ui) {
               final m = ui.engine.decodeMove(solution[i]);
               move = m;
@@ -189,7 +190,17 @@ void main() {
                   for (var t = 0; t <= (move.turn as int); t++) {
                     await at(l.slots[move.piece as int].center);
                   }
-                  await gesture([path.last]);
+                  final cells = state.footprint(
+                    move.piece as int,
+                    move.origin as int,
+                    move.turn as int,
+                ) as Iterable;
+                  final anchor = cells.cast<int>().reduce(
+                    (a, b) => a < b ? a : b,
+                  );
+                  final spot = l.grid.center(anchor);
+                  await at(spot);
+                  path = [rect.topLeft + spot];
                 } else {
                   await gesture(path);
                 }
