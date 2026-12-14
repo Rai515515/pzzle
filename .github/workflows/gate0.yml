@@ -50,3 +50,9 @@ jobs:
           name: apk
           if-no-files-found: ignore
           path: build/app/outputs/flutter-apk/*.apk
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: web
+          if-no-files-found: ignore
+          path: build/web/
