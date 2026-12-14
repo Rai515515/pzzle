@@ -1,0 +1,59 @@
+{
+ "game": "sokoban",
+ "tutorial": {
+  "data": {"map": ["######", "#    #", "#@$ .#", "#    #", "######"]},
+  "demo": 1,
+  "texts": ["Watch: walk into a crate to push it.", "Your turn: push it onto the mark."],
+  "steps": [
+   {"move": 1, "text": "Watch: walk into a crate to push it.", "demo": true},
+   {"move": 1, "text": "Your turn: push it onto the mark.", "demo": false}
+  ]
+ },
+ "levels": [
+  {
+   "id": 1,
+   "title": "Get behind it",
+   "concept": "Pushing only: walk round to choose the direction",
+   "par": 6,
+   "data": {"map": ["#######", "#.    #", "#  $  #", "#   @ #", "#     #", "#######"]},
+   "solution": [0, 3, 3, 2, 3, 0],
+   "evidence": "solvable"
+  },
+  {
+   "id": 2,
+   "title": "Two crates",
+   "concept": "Two crates: which one goes first?",
+   "par": 37,
+   "data": {"map": ["########", "#   #  #", "# $ $  #", "#  #.  #", "## @ . #", "##     #", "########"]},
+   "solution": [3, 0, 3, 0, 0, 1, 1, 2, 1, 2, 1, 1, 0, 0, 3, 2, 2, 0, 3, 3, 0, 3, 3, 2, 1, 1, 1, 2, 1, 1, 0, 0, 3, 2, 1, 2, 3],
+   "evidence": "solvable"
+  },
+  {
+   "id": 3,
+   "title": "The doorway",
+   "concept": "A one-wide door: push through, never park in it",
+   "par": 38,
+   "data": {"map": ["#########", "#@  #   #", "#  .#$$ #", "# .     #", "#   #   #", "#########"]},
+   "solution": [1, 1, 2, 2, 1, 1, 1, 1, 0, 0, 3, 2, 1, 2, 3, 3, 3, 3, 0, 3, 3, 2, 1, 2, 1, 0, 1, 1, 1, 0, 0, 3, 2, 1, 2, 3, 3, 3],
+   "evidence": "solvable"
+  },
+  {
+   "id": 4,
+   "title": "Step off the mark",
+   "concept": "A finished crate must move again to let you by",
+   "par": 58,
+   "data": {"map": ["########", "#      #", "# ##$$ #", "#  . # #", "# #    #", "# @.#  #", "########"]},
+   "solution": [3, 0, 0, 0, 0, 1, 1, 1, 2, 2, 0, 0, 1, 1, 2, 2, 2, 3, 3, 0, 3, 3, 3, 2, 2, 1, 1, 0, 1, 1, 1, 0, 0, 3, 0, 3, 2, 2, 0, 1, 1, 2, 2, 3, 3, 0, 3, 2, 0, 1, 0, 0, 3, 3, 3, 2, 2, 1],
+   "evidence": "solvable"
+  },
+  {
+   "id": 5,
+   "title": "The stockroom",
+   "concept": "Three crates share one narrow lane",
+   "par": 44,
+   "data": {"map": ["########", "##     #", "#  ##$@#", "#  $. .#", "# #$ #.#", "#     ##", "########"]},
+   "solution": [0, 3, 2, 0, 3, 3, 3, 2, 2, 3, 2, 2, 1, 1, 1, 0, 0, 1, 0, 1, 2, 0, 0, 3, 3, 3, 3, 2, 2, 1, 1, 1, 3, 2, 2, 3, 0, 2, 3, 3, 0, 0, 1, 1],
+   "evidence": "solvable"
+  }
+ ]
+}

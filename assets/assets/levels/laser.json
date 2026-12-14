@@ -1,0 +1,82 @@
+{
+ "game": "laser",
+ "tutorial": {
+  "data": {"w": 4, "h": 4, "source": [4, 1], "walls": [4], "mirrors": 2, "targets": [6, 13]},
+  "demo": 1,
+  "texts": ["Mirrors bend the beam.", "Your turn: place the next mirror.", "Light every star."],
+  "steps": [
+   {"move": [7, 2], "text": "Mirrors bend the beam.", "demo": true},
+   {"move": [15, 1], "text": "Your turn: place the next mirror.", "demo": false}
+  ]
+ },
+ "levels": [
+  {
+   "id": 1,
+   "title": "First bounce",
+   "concept": "Bend the beam through every star",
+   "par": 0,
+   "data": {"w": 5, "h": 5, "source": [0, 1], "walls": [0], "mirrors": 2, "targets": [6, 10]},
+   "solution": [[1, 2], [11, 1]],
+   "evidence": "unique"
+  },
+  {
+   "id": 2,
+   "title": "Zigzag",
+   "concept": "Three mirrors in one unbroken path",
+   "par": 0,
+   "data": {"w": 6, "h": 6, "source": [18, 1], "walls": [18], "mirrors": 3, "targets": [2, 15, 25]},
+   "solution": [[1, 1], [3, 2], [21, 1]],
+   "evidence": "unique"
+  },
+  {
+   "id": 3,
+   "title": "Half silver",
+   "concept": "New: a half mirror splits the beam in two",
+   "par": 0,
+   "data": {
+    "w": 6,
+    "h": 6,
+    "source": [6, 1],
+    "walls": [6],
+    "mirrors": 2,
+    "targets": [1, 15, 34, 35],
+    "splitters": 1
+   },
+   "solution": [[7, 3], [9, 2], [33, 2]],
+   "evidence": "unique"
+  },
+  {
+   "id": 4,
+   "title": "Stonework",
+   "concept": "Blocks cut off the easy routes",
+   "par": 0,
+   "data": {
+    "w": 6,
+    "h": 7,
+    "source": [30, 1],
+    "walls": [5, 7, 8, 13, 24, 30, 32],
+    "mirrors": 4,
+    "targets": [9, 22, 34, 39]
+   },
+   "solution": [[10, 2], [31, 2], [37, 2], [40, 1]],
+   "evidence": "unique"
+  },
+  {
+   "id": 5,
+   "title": "Prism hall",
+   "concept": "Splitters and mirrors together",
+   "par": 0,
+   "data": {
+    "w": 7,
+    "h": 7,
+    "source": [42, 1],
+    "walls": [6, 22, 31, 34, 37, 42],
+    "mirrors": 3,
+    "targets": [2, 7, 15, 16, 23, 36],
+    "splitters": 2
+   },
+   "solution": [[8, 3], [9, 4], [29, 1], [30, 1], [43, 1]],
+   "evidence": "unique"
+  }
+ ]
+}

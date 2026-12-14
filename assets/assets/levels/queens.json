@@ -1,0 +1,85 @@
+{
+ "game": "queens",
+ "tutorial": {
+  "data": {"stars": 1, "regions": ["AABB", "CABB", "CCDD", "CCDD"]},
+  "demo": 1,
+  "texts": [
+   "One crown in each row, column, colour.",
+   "Your turn: place the marked crown.",
+   "Crowns never touch."
+  ],
+  "steps": [
+   {"move": [1, 1], "text": "One crown in each row, column, colour.", "demo": true},
+   {"move": [7, 1], "text": "Your turn: place the marked crown.", "demo": false},
+   {"move": [8, 1], "text": "Crowns never touch.", "demo": false},
+   {"move": [14, 1], "text": "Crowns never touch.", "demo": false}
+  ]
+ },
+ "levels": [
+  {
+   "id": 1,
+   "title": "Five courts",
+   "concept": "One crown per row, column and colour",
+   "par": 0,
+   "data": {"stars": 1, "regions": ["CABBB", "CCBBB", "CCBBB", "CCCCD", "CEEEE"]},
+   "solution": [[1, 1], [8, 1], [10, 1], [19, 1], [22, 1]],
+   "evidence": "unique"
+  },
+  {
+   "id": 2,
+   "title": "No touching",
+   "concept": "Crowns block all eight neighbours",
+   "par": 0,
+   "data": {"stars": 1, "regions": ["DDDDCA", "DBDCCC", "DDDCCC", "DDDCCC", "DFFFEF", "DDFFFF"]},
+   "solution": [[5, 1], [7, 1], [15, 1], [18, 1], [28, 1], [32, 1]],
+   "evidence": "unique"
+  },
+  {
+   "id": 3,
+   "title": "Ink blots",
+   "concept": "New: blotted squares can never hold a crown",
+   "par": 0,
+   "data": {
+    "stars": 1,
+    "regions": ["AAAAAAA", "AAAAAAB", "AAAACAB", "AADAAAF", "EAFFFFF", "AAFFFFF", "AGFFFFF"],
+    "blots": [9, 17, 24, 31, 39]
+   },
+   "solution": [[3, 1], [13, 1], [18, 1], [23, 1], [28, 1], [40, 1], [43, 1]],
+   "evidence": "unique"
+  },
+  {
+   "id": 4,
+   "title": "Grand estate",
+   "concept": "Long thin regions: rule out whole lines",
+   "par": 0,
+   "data": {
+    "stars": 1,
+    "regions": ["CCEAEEEE", "CCEEEEEB", "CCEEEEEE", "EEEEEFDD", "EEEEFFFF", "GEEEFFFF", "GEEEFFFF", "EEEEHFFF"]
+   },
+   "solution": [[3, 1], [15, 1], [17, 1], [30, 1], [34, 1], [45, 1], [48, 1], [60, 1]],
+   "evidence": "unique"
+  },
+  {
+   "id": 5,
+   "title": "Twin stars",
+   "concept": "Two crowns in every row, column and region",
+   "par": 0,
+   "data": {
+    "stars": 2,
+    "regions": [
+     "AAAAAAAAC",
+     "ABBADDDDC",
+     "FBBADDDCC",
+     "FFBBFFFCC",
+     "EFFFFFFCC",
+     "EFFFFFFGG",
+     "EFFFFHHGG",
+     "IIIIHHHGG",
+     "IIIIHHHHH"
+    ]
+   },
+   "solution": [[3, 1], [6, 1], [10, 1], [17, 1], [22, 1], [24, 1], [29, 1], [35, 1], [36, 1], [40, 1], [47, 1], [52, 1], [54, 1], [59, 1], [66, 1], [70, 1], [73, 1], [77, 1]],
+   "evidence": "unique"
+  }
+ ]
+}

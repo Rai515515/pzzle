@@ -1,0 +1,747 @@
+{
+  "gameId": "switchyard",
+  "schemaVersion": 1,
+  "parDefinition": "Accepted reference actions: one action is a legal tile rotation, junction plan change, signal hold/release, or one synchronized train dispatch. Par equals the verified authored witness length; it is not advertised as a mathematical optimum.",
+  "levels": [
+    {
+      "id": 1,
+      "title": "First Departure",
+      "difficulty": 1,
+      "objective": "Rotate the middle track, then guide the red train to its platform.",
+      "par": 3,
+      "availableActions": [
+        "rotate:<track>",
+        "dispatch"
+      ],
+      "strategy": "Align the vertical track with the east-west approach before dispatching the train twice.",
+      "solution": [
+        "rotate:middle",
+        "dispatch",
+        "dispatch"
+      ],
+      "alternateSolutions": [],
+      "mechanicTags": [
+        "track-rotation",
+        "train-movement",
+        "destination-matching"
+      ],
+      "expectedFailure": [
+        "Dispatching before alignment derails the train at the middle piece."
+      ],
+      "hints": [
+        "The middle piece connects north and south, but the train needs an east-west path.",
+        "Rotate the middle piece clockwise once, then dispatch twice."
+      ],
+      "configuration": {
+        "width": 3,
+        "height": 3,
+        "tiles": [
+          {
+            "id": "start_red",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "E"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "middle",
+            "x": 1,
+            "y": 1,
+            "ports": [
+              "N",
+              "S"
+            ],
+            "kind": "track",
+            "rotatable": true
+          },
+          {
+            "id": "platform_red",
+            "x": 2,
+            "y": 1,
+            "ports": [
+              "W"
+            ],
+            "kind": "station",
+            "stationFor": "red"
+          }
+        ],
+        "trains": [
+          {
+            "id": "red",
+            "start": "start_red",
+            "heading": "E",
+            "destination": "platform_red"
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "title": "Two Destinations",
+      "difficulty": 2,
+      "objective": "Bring both trains to their matching platforms without occupying the crossing together.",
+      "par": 4,
+      "availableActions": [
+        "dispatch"
+      ],
+      "strategy": "The blue train reaches the crossing first and clears it before the red train arrives.",
+      "solution": [
+        "dispatch",
+        "dispatch",
+        "dispatch",
+        "dispatch"
+      ],
+      "alternateSolutions": [],
+      "mechanicTags": [
+        "multiple-trains",
+        "crossing",
+        "collision-prevention",
+        "destination-matching"
+      ],
+      "expectedFailure": [
+        "If both trains enter the crossing on the same dispatch, they collide."
+      ],
+      "hints": [
+        "Count how many track steps separate each train from the crossing.",
+        "The blue train starts one step closer; dispatch together and let it pass first."
+      ],
+      "configuration": {
+        "width": 5,
+        "height": 5,
+        "tiles": [
+          {
+            "id": "red_start",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "E"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "red_1",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "E",
+              "W"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "crossing",
+            "x": 2,
+            "y": 2,
+            "ports": [
+              "N",
+              "E",
+              "S",
+              "W"
+            ],
+            "kind": "crossing"
+          },
+          {
+            "id": "red_3",
+            "x": 3,
+            "y": 2,
+            "ports": [
+              "E",
+              "W"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "red_platform",
+            "x": 4,
+            "y": 2,
+            "ports": [
+              "W"
+            ],
+            "kind": "station",
+            "stationFor": "red"
+          },
+          {
+            "id": "blue_start",
+            "x": 2,
+            "y": 1,
+            "ports": [
+              "N",
+              "S"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "blue_3",
+            "x": 2,
+            "y": 3,
+            "ports": [
+              "N",
+              "S"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "blue_platform",
+            "x": 2,
+            "y": 4,
+            "ports": [
+              "N"
+            ],
+            "kind": "station",
+            "stationFor": "blue"
+          }
+        ],
+        "trains": [
+          {
+            "id": "red",
+            "start": "red_start",
+            "heading": "E",
+            "destination": "red_platform"
+          },
+          {
+            "id": "blue",
+            "start": "blue_start",
+            "heading": "S",
+            "destination": "blue_platform"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "title": "Junction Problem",
+      "difficulty": 3,
+      "objective": "Set the junction so the red train takes the east branch, not the dead-end platform.",
+      "par": 5,
+      "availableActions": [
+        "change:<junction-plan>",
+        "dispatch"
+      ],
+      "strategy": "Reach the junction, change its route plan once, and dispatch to the matching platform.",
+      "solution": [
+        "dispatch",
+        "dispatch",
+        "switch:fork",
+        "dispatch",
+        "dispatch"
+      ],
+      "alternateSolutions": [],
+      "mechanicTags": [
+        "junction-switching",
+        "branch-selection",
+        "wrong-destination-feedback"
+      ],
+      "expectedFailure": [
+        "Keeping the initial plan routes the red train south into the blue platform."
+      ],
+      "hints": [
+        "The red train is two dispatches from the fork.",
+        "At the fork, change from plan 1 to plan 0 so a west-entry train exits east."
+      ],
+      "configuration": {
+        "width": 5,
+        "height": 5,
+        "tiles": [
+          {
+            "id": "red_start",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "E"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "approach",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "E",
+              "W"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "fork",
+            "x": 2,
+            "y": 2,
+            "ports": [
+              "W",
+              "E",
+              "S"
+            ],
+            "kind": "junction",
+            "setting": 1,
+            "plans": [
+              {
+                "W": "E"
+              },
+              {
+                "W": "S"
+              }
+            ]
+          },
+          {
+            "id": "east_1",
+            "x": 3,
+            "y": 2,
+            "ports": [
+              "E",
+              "W"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "red_platform",
+            "x": 4,
+            "y": 2,
+            "ports": [
+              "W"
+            ],
+            "kind": "station",
+            "stationFor": "red"
+          },
+          {
+            "id": "south_1",
+            "x": 2,
+            "y": 3,
+            "ports": [
+              "N",
+              "S"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "blue_platform",
+            "x": 2,
+            "y": 4,
+            "ports": [
+              "N"
+            ],
+            "kind": "station",
+            "stationFor": "blue"
+          }
+        ],
+        "trains": [
+          {
+            "id": "red",
+            "start": "red_start",
+            "heading": "E",
+            "destination": "red_platform"
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "title": "Timed Crossing",
+      "difficulty": 4,
+      "objective": "Hold one train to stagger two turns through the shared junction, then park both at their matching platforms.",
+      "par": 7,
+      "availableActions": [
+        "hold:<train>",
+        "release:<train>",
+        "dispatch"
+      ],
+      "strategy": "Hold blue for one dispatch so red reaches the junction first; release blue and let the trains take separate exits.",
+      "solution": [
+        "hold:blue",
+        "dispatch",
+        "release:blue",
+        "dispatch",
+        "dispatch",
+        "dispatch",
+        "dispatch"
+      ],
+      "alternateSolutions": [
+        [
+          "hold:red",
+          "dispatch",
+          "release:red",
+          "dispatch",
+          "dispatch",
+          "dispatch",
+          "dispatch"
+        ]
+      ],
+      "mechanicTags": [
+        "signals",
+        "timing",
+        "multiple-trains",
+        "collision-prevention"
+      ],
+      "expectedFailure": [
+        "If both trains reach the fork together, they collide.",
+        "The fork plan sends a train into a wrong platform if it is changed."
+      ],
+      "hints": [
+        "Both trains need a turn at the same junction and start equally far away.",
+        "Hold blue for the first dispatch, then release it. The junction plan already routes west to north and south to east."
+      ],
+      "configuration": {
+        "width": 5,
+        "height": 5,
+        "tiles": [
+          {
+            "id": "red_start",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "E"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "red_approach",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "E",
+              "W"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "fork",
+            "x": 2,
+            "y": 2,
+            "ports": [
+              "N",
+              "E",
+              "S",
+              "W"
+            ],
+            "kind": "junction",
+            "setting": 0,
+            "plans": [
+              {
+                "W": "N",
+                "S": "E"
+              },
+              {
+                "W": "E",
+                "S": "W"
+              }
+            ]
+          },
+          {
+            "id": "blue_east_1",
+            "x": 3,
+            "y": 2,
+            "ports": [
+              "E",
+              "W"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "blue_platform",
+            "x": 4,
+            "y": 2,
+            "ports": [
+              "W"
+            ],
+            "kind": "station",
+            "stationFor": "blue"
+          },
+          {
+            "id": "red_platform",
+            "x": 2,
+            "y": 0,
+            "ports": [
+              "S"
+            ],
+            "kind": "station",
+            "stationFor": "red"
+          },
+          {
+            "id": "red_north_1",
+            "x": 2,
+            "y": 1,
+            "ports": [
+              "N",
+              "S"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "blue_start",
+            "x": 2,
+            "y": 4,
+            "ports": [
+              "N"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "blue_approach",
+            "x": 2,
+            "y": 3,
+            "ports": [
+              "N",
+              "S"
+            ],
+            "kind": "track"
+          }
+        ],
+        "trains": [
+          {
+            "id": "red",
+            "start": "red_start",
+            "heading": "E",
+            "destination": "red_platform"
+          },
+          {
+            "id": "blue",
+            "start": "blue_start",
+            "heading": "N",
+            "destination": "blue_platform"
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "title": "Central Station",
+      "difficulty": 5,
+      "objective": "Route both trains through the central line to different platforms without a collision.",
+      "par": 16,
+      "availableActions": [
+        "change:<junction-plan>",
+        "hold:<train>",
+        "release:<train>",
+        "dispatch"
+      ],
+      "strategy": "Set both junction plans, hold blue while red clears the shared track, then route blue through the freed corridor.",
+      "solution": [
+        "hold:blue",
+        "switch:west_fork",
+        "switch:east_fork",
+        "dispatch",
+        "dispatch",
+        "dispatch",
+        "dispatch",
+        "dispatch",
+        "release:blue",
+        "dispatch",
+        "dispatch",
+        "dispatch",
+        "dispatch",
+        "dispatch",
+        "dispatch",
+        "dispatch"
+      ],
+      "alternateSolutions": [
+        [
+          "hold:red",
+          "switch:west_fork",
+          "switch:east_fork",
+          "dispatch",
+          "dispatch",
+          "dispatch",
+          "dispatch",
+          "dispatch",
+          "release:red",
+          "dispatch",
+          "dispatch",
+          "dispatch",
+          "dispatch",
+          "dispatch",
+          "dispatch",
+          "dispatch"
+        ]
+      ],
+      "mechanicTags": [
+        "multiple-junctions",
+        "opposing-routes",
+        "signals",
+        "shared-track",
+        "collision-prevention"
+      ],
+      "expectedFailure": [
+        "Leaving both trains active makes them collide on the shared center track.",
+        "Leaving either junction on plan 1 sends a train away from its destination."
+      ],
+      "hints": [
+        "The trains need opposite routes through the two forks and share the center segment.",
+        "Change both forks to plan 0. Hold one train until the other has cleared the common track."
+      ],
+      "configuration": {
+        "width": 7,
+        "height": 7,
+        "tiles": [
+          {
+            "id": "red_start",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "E"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "red_approach",
+            "x": 1,
+            "y": 3,
+            "ports": [
+              "E",
+              "W"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "west_fork",
+            "x": 2,
+            "y": 3,
+            "ports": [
+              "N",
+              "E",
+              "S",
+              "W"
+            ],
+            "kind": "junction",
+            "setting": 1,
+            "plans": [
+              {
+                "W": "E",
+                "E": "S"
+              },
+              {
+                "W": "N",
+                "E": "W"
+              }
+            ]
+          },
+          {
+            "id": "shared_track",
+            "x": 3,
+            "y": 3,
+            "ports": [
+              "E",
+              "W"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "east_fork",
+            "x": 4,
+            "y": 3,
+            "ports": [
+              "N",
+              "E",
+              "S",
+              "W"
+            ],
+            "kind": "junction",
+            "setting": 1,
+            "plans": [
+              {
+                "W": "N",
+                "E": "W"
+              },
+              {
+                "W": "E",
+                "E": "S"
+              }
+            ]
+          },
+          {
+            "id": "blue_approach",
+            "x": 5,
+            "y": 3,
+            "ports": [
+              "E",
+              "W"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "blue_start",
+            "x": 6,
+            "y": 3,
+            "ports": [
+              "W"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "red_north_2",
+            "x": 4,
+            "y": 2,
+            "ports": [
+              "N",
+              "S"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "red_north_1",
+            "x": 4,
+            "y": 1,
+            "ports": [
+              "N",
+              "S"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "red_platform",
+            "x": 4,
+            "y": 0,
+            "ports": [
+              "S"
+            ],
+            "kind": "station",
+            "stationFor": "red"
+          },
+          {
+            "id": "blue_south_1",
+            "x": 2,
+            "y": 4,
+            "ports": [
+              "N",
+              "S"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "blue_south_2",
+            "x": 2,
+            "y": 5,
+            "ports": [
+              "N",
+              "S"
+            ],
+            "kind": "track"
+          },
+          {
+            "id": "blue_platform",
+            "x": 2,
+            "y": 6,
+            "ports": [
+              "N"
+            ],
+            "kind": "station",
+            "stationFor": "blue"
+          }
+        ],
+        "trains": [
+          {
+            "id": "red",
+            "start": "red_start",
+            "heading": "E",
+            "destination": "red_platform"
+          },
+          {
+            "id": "blue",
+            "start": "blue_start",
+            "heading": "W",
+            "destination": "blue_platform"
+          }
+        ]
+      }
+    }
+  ]
+}

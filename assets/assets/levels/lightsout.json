@@ -1,0 +1,59 @@
+{
+ "game": "lightsout",
+ "tutorial": {
+  "data": {"shape": "plus", "grid": ["100", "011", "010"]},
+  "demo": 1,
+  "texts": ["A press flips a cross of lamps.", "Your turn: turn every lamp off."],
+  "steps": [
+   {"move": 0, "text": "A press flips a cross of lamps.", "demo": true},
+   {"move": 4, "text": "Your turn: turn every lamp off.", "demo": false}
+  ]
+ },
+ "levels": [
+  {
+   "id": 1,
+   "title": "First switches",
+   "concept": "A press flips the lamp and its neighbours",
+   "par": 3,
+   "data": {"shape": "plus", "grid": ["100", "010", "001"]},
+   "solution": [0, 4, 8],
+   "evidence": "unique"
+  },
+  {
+   "id": 2,
+   "title": "The long hall",
+   "concept": "Press order never matters: chase the light down",
+   "par": 6,
+   "data": {"shape": "plus", "grid": ["100111", "001111", "110001"]},
+   "solution": [1, 2, 5, 13, 15, 16],
+   "evidence": "unique"
+  },
+  {
+   "id": 3,
+   "title": "Cold stones",
+   "concept": "New: stone lamps glow but cannot be pressed",
+   "par": 7,
+   "data": {"shape": "plus", "grid": ["00001", "1b010", "000a1", "00011"]},
+   "solution": [4, 8, 10, 11, 12, 16, 19],
+   "evidence": "unique"
+  },
+  {
+   "id": 4,
+   "title": "Slanted wires",
+   "concept": "New wiring: a press flips the diagonals",
+   "par": 7,
+   "data": {"shape": "x", "grid": ["0101", "0110", "0000", "0011", "0110"]},
+   "solution": [1, 2, 3, 7, 9, 12, 15],
+   "evidence": "unique"
+  },
+  {
+   "id": 5,
+   "title": "No edges",
+   "concept": "The floor wraps: edges touch the far side",
+   "par": 7,
+   "data": {"shape": "plus", "grid": ["aba1", "1111", "0110", "1011"], "wrap": true},
+   "solution": [3, 4, 5, 8, 9, 11, 14],
+   "evidence": "unique"
+  }
+ ]
+}

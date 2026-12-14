@@ -1,0 +1,65 @@
+{
+ "game": "flow",
+ "tutorial": {
+  "demo": 1,
+  "texts": ["Drag from a dot to its twin.", "Your turn: join the next pair.", "Fill every square."],
+  "data": {"w": 4, "h": 4, "pairs": [[15, 4], [6, 12], [13, 10]], "walls": []},
+  "steps": [
+   {"move": [0, 15, 11, 7, 3, 2, 1, 0, 4], "text": "Drag from a dot to its twin.", "demo": true},
+   {"move": [1, 6, 5, 9, 8, 12], "text": "Your turn: join the next pair.", "demo": false},
+   {"move": [2, 13, 14, 10], "text": "Fill every square.", "demo": false}
+  ]
+ },
+ "levels": [
+  {
+   "id": 1,
+   "title": "Join the dots",
+   "concept": "Draw each pair and leave no square empty",
+   "par": 4,
+   "data": {"w": 5, "h": 5, "pairs": [[4, 23], [18, 3], [22, 15], [6, 20]], "walls": []},
+   "solution": [[0, 4, 9, 14, 19, 24, 23], [1, 18, 13, 8, 3], [2, 22, 17, 12, 7, 2, 1, 0, 5, 10, 15], [3, 6, 11, 16, 21, 20]],
+   "evidence": "unique"
+  },
+  {
+   "id": 2,
+   "title": "Corners",
+   "concept": "Paths must bend around each other",
+   "par": 5,
+   "data": {"w": 6, "h": 6, "pairs": [[0, 23], [10, 18], [30, 35], [31, 21], [27, 34]], "walls": []},
+   "solution": [[0, 0, 1, 2, 3, 4, 5, 11, 17, 23], [1, 10, 9, 8, 7, 6, 12, 18], [2, 30, 24, 25, 19, 13, 14, 15, 16, 22, 28, 29, 35], [3, 31, 32, 26, 20, 21], [4, 27, 33, 34]],
+   "evidence": "unique"
+  },
+  {
+   "id": 3,
+   "title": "Pinned",
+   "concept": "New: ink blots that no path may cross",
+   "par": 5,
+   "data": {"w": 6, "h": 6, "pairs": [[15, 33], [22, 30], [20, 24], [18, 5], [4, 6]], "walls": [14, 21]},
+   "solution": [[0, 15, 16, 17, 23, 29, 35, 34, 33], [1, 22, 28, 27, 26, 32, 31, 30], [2, 20, 19, 25, 24], [3, 18, 12, 13, 7, 8, 9, 10, 11, 5], [4, 4, 3, 2, 1, 0, 6]],
+   "evidence": "unique"
+  },
+  {
+   "id": 4,
+   "title": "The long way",
+   "concept": "Few colours, so some path snakes far",
+   "par": 4,
+   "data": {"w": 6, "h": 6, "pairs": [[5, 23], [28, 8], [20, 10], [21, 11]], "walls": []},
+   "solution": [[0, 5, 4, 3, 2, 1, 0, 6, 12, 18, 24, 30, 31, 32, 33, 34, 35, 29, 23], [1, 28, 27, 26, 25, 19, 13, 7, 8], [2, 20, 14, 15, 9, 10], [3, 21, 22, 16, 17, 11]],
+   "evidence": "unique"
+  },
+  {
+   "id": 5,
+   "title": "Knot garden",
+   "concept": "Six colours around three blots",
+   "par": 6,
+   "data": {
+    "w": 7,
+    "h": 7,
+    "pairs": [[0, 47], [40, 8], [15, 38], [27, 3], [5, 13], [37, 29]],
+    "walls": [16, 24, 32]
+   },
+   "solution": [[0, 0, 1, 2, 9, 10, 17, 18, 25, 26, 33, 34, 41, 48, 47], [1, 40, 39, 46, 45, 44, 43, 42, 35, 28, 21, 14, 7, 8], [2, 15, 22, 23, 30, 31, 38], [3, 27, 20, 19, 12, 11, 4, 3], [4, 5, 6, 13], [5, 37, 36, 29]],
+   "evidence": "unique"
+  }
+ ]
+}
