@@ -1,0 +1,20 @@
+name: qa-paths
+on:
+  push:
+    branches: [qa/smoke]
+jobs:
+  paths:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.2
+          channel: stable
+      - run: flutter pub get
+      - run: flutter test -r expanded test/qa/paths_test.dart
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-paths
+          path: qa-paths.json
